@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coroventis – Fotoled</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Condensed:wght@300;400;700&family=Caveat:wght@700&display=swap" rel="stylesheet"><style>
+:root{--blue:#1c75bc;--ink:#383D41;--grey:#808891;--line:#E1E8EE;--paper:#f7f8f9;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Roboto,Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+.sv{position:fixed;right:12px;bottom:12px;z-index:99;font:500 11px/1 'Roboto Condensed',sans-serif;
+ letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#383D41;border:1px solid #E1E8EE;padding:8px 10px;text-decoration:none}
+
+header{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:24px 40px;z-index:2;color:#fff}
+.nav{display:flex;gap:22px;font-size:14px}.nav a{text-decoration:none}
+.hero{height:92vh;min-height:560px;position:relative;color:#fff}
+.hero img{width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(20,25,30,.78),rgba(20,25,30,.1) 60%)}
+.hero div{position:absolute;left:40px;bottom:56px;z-index:2;max-width:720px}
+h1{font:700 clamp(40px,6vw,82px)/1 Roboto;letter-spacing:-.02em}
+.hero p{font-size:19px;margin-top:16px;opacity:.9;max-width:48ch}
+.cap{position:absolute;right:40px;bottom:24px;z-index:2;font-size:11px;opacity:.7}
+.body{max-width:1100px;margin:0 auto;padding:88px 40px;display:grid;grid-template-columns:1fr 1fr;gap:72px}
+.body h2{font:700 24px Roboto;margin-bottom:12px}.body p{font-size:17px}
+.st{display:flex;gap:56px;padding:56px 40px;max-width:1100px;margin:0 auto;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.st div{flex:1}.st b{font:700 52px 'Roboto Condensed';color:var(--blue);display:block}
+.need{max-width:1100px;margin:0 auto;padding:88px 40px}.need p{font:300 34px/1.25 Roboto;max-width:28ch}
+.btn{display:inline-block;margin-top:28px;background:var(--blue);color:#fff;padding:14px 22px;text-decoration:none;font-weight:500}
+footer{background:var(--ink);color:#b9c1c8;padding:40px;font-size:13px;display:flex;gap:48px;flex-wrap:wrap}.refs{padding-left:16px;max-width:640px}
+@media(max-width:760px){header,.body,.st,.need,footer{padding-left:16px;padding-right:16px}.nav{display:none}.hero div{left:16px;right:16px}.body{grid-template-columns:1fr;gap:32px;padding-top:56px;padding-bottom:56px}.st{flex-direction:column;gap:24px}}
+</style></head>
+<body><header><img src="assets/logo.png" alt="Coroventis" width="160" height="30" class="logo" style="filter:invert(1) hue-rotate(180deg)"><nav class="nav"><a href="#">Home</a><a href="#">CoroFlow</a><a href="#">Measurements in depth</a><a href="#">Clinical Data</a><a href="#">About</a><a href="#">Support</a><a href="#">Contact</a></nav></header>
+<section class="hero"><img src="assets/px-3376790.jpg" alt="Interventional team during a procedure"><div><h1>Do you see<br>the full picture?</h1><p>We are less effective in understanding and treating disease related to the other 95% of the coronary vasculature – the microcirculation.</p></div><span class="cap">Photo: Pexels</span></section>
+<section class="body"><div><h2>Diagnosis and treatment of epicardial disease</h2><p>Within interventional cardiology we are well equipped to diagnose and treat epicardial coronary disease, using tools such as Angio, FFR, IVUS, OCT, stents and balloons.</p></div><div><h2>Microcirculation</h2><p>We are less effective in understanding and treating disease related to the other 95% of the coronary vasculature – the microcirculation.</p></div></section>
+<section class="st"><div><b>30–50%</b>of patients presenting with angina have no obstructive coronary artery disease at angiography.<sup>1</sup></div><div><b>Up to 30%</b>of patients continue to have angina despite successful stent implantation.<sup>2</sup></div></section>
+<section class="need"><p>Ability to separate epicardial disease… …from microvascular dysfunction at the point-of-care, in the cath lab.</p><a class="btn" href="#">See the technical solution: CoroFlow</a></section>
+<footer><div><img src="assets/logo.png" alt="Coroventis" width="160" height="30" class="logo" style="filter:invert(1) hue-rotate(180deg)"><p style="margin-top:12px">Coroventis AB<br>Ulls väg 29 A<br>756 51 Uppsala<br>Sweden</p></div><ol class="refs"><li id="r1">Panza JA. Myocardial ischemia and the pains of the heart. N Engl J Med. 2002;346:1934–1935. doi:10.1056/NEJMp020047.</li><li id="r2">Arnold SV, Jang JS, Tang F, Graham G, Cohen DJ, Spertus JA. Prediction of residual angina after percutaneous coronary intervention. Eur Heart J Qual Care Clin Outcomes. 2015;1:23–30.</li></ol></footer><a class="sv" href="index.html">10 · Fotoled ↩</a></body></html>

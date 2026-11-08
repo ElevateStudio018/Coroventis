@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coroventis – Ritning</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Condensed:wght@300;400;700&family=Caveat:wght@700&display=swap" rel="stylesheet"><style>
+:root{--blue:#1c75bc;--ink:#383D41;--grey:#808891;--line:#E1E8EE;--paper:#f7f8f9;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Roboto,Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+.sv{position:fixed;right:12px;bottom:12px;z-index:99;font:500 11px/1 'Roboto Condensed',sans-serif;
+ letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#383D41;border:1px solid #E1E8EE;padding:8px 10px;text-decoration:none}
+
+body{background:#fff;background-image:linear-gradient(#e7eef4 1px,transparent 1px),linear-gradient(90deg,#e7eef4 1px,transparent 1px);background-size:24px 24px}
+.sheet{max-width:1160px;margin:24px auto;border:2px solid var(--blue);background:rgba(255,255,255,.7)}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 24px;border-bottom:1px solid var(--blue)}
+.nav{display:flex;gap:16px;font:400 13px 'Roboto Condensed';text-transform:uppercase;color:var(--blue)}.nav a{text-decoration:none}
+.main{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--blue)}
+.main>div{padding:32px}.main>div+div{border-left:1px solid var(--blue)}
+h1{font:700 clamp(34px,4.4vw,58px)/1.02 'Roboto Condensed';text-transform:uppercase;color:var(--ink)}
+.dim{display:flex;align-items:center;gap:8px;font:400 12px 'Roboto Condensed';color:var(--blue);margin:22px 0}.dim::before,.dim::after{content:"";flex:1;height:1px;background:var(--blue)}
+.fig{position:relative}.fig img{width:100%;filter:grayscale(1) contrast(1.05)}
+.pin{position:absolute;width:26px;height:26px;border:1.5px solid var(--blue);border-radius:50%;background:#fff;color:var(--blue);font:700 12px/23px 'Roboto Condensed';text-align:center}
+ol.k{list-style:none;counter-reset:k}ol.k li{counter-increment:k;display:grid;grid-template-columns:34px 1fr;gap:8px;padding:12px 0;border-top:1px dashed #9cc3e3}
+ol.k li::before{content:counter(k);width:26px;height:26px;border:1.5px solid var(--blue);border-radius:50%;color:var(--blue);font:700 12px/23px 'Roboto Condensed';text-align:center}
+ol.k b{display:block;font:700 14px 'Roboto Condensed';text-transform:uppercase}
+.tb{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;font:400 12px 'Roboto Condensed'}.tb div{padding:12px 16px;border-right:1px solid var(--blue)}.tb div:last-child{border:0}
+.tb small{display:block;color:var(--blue);text-transform:uppercase;letter-spacing:.1em;font-size:10px}
+.refs{font-size:12px;color:var(--grey);padding:16px 24px 16px 40px;border-top:1px solid var(--blue)}
+@media(max-width:760px){.sheet{margin:0;border-width:0 0 2px}.main{grid-template-columns:1fr}.main>div+div{border-left:0;border-top:1px solid var(--blue)}.main>div{padding:20px 16px}.nav{display:none}.tb{grid-template-columns:1fr 1fr}.tb div{border-bottom:1px solid var(--blue)}}
+</style></head>
+<body><div class="sheet"><header><img src="assets/logo.png" alt="Coroventis" width="160" height="30" class="logo"><nav class="nav"><a href="#">Home</a><a href="#">CoroFlow</a><a href="#">Measurements in depth</a><a href="#">Clinical Data</a><a href="#">About</a><a href="#">Support</a><a href="#">Contact</a></nav></header>
+<div class="main"><div><h1>Do you see<br>the full picture?</h1><div class="dim">100% coronary vasculature</div>
+<div style="display:grid;grid-template-columns:1fr 19fr;gap:2px;height:22px"><div style="background:var(--ink)"></div><div style="background:repeating-linear-gradient(90deg,var(--blue) 0 2px,transparent 2px 7px)"></div></div>
+<div style="display:flex;justify-content:space-between;font:400 12px 'Roboto Condensed';margin-top:6px"><span>5% epicardial</span><span style="color:var(--blue)">95% microcirculation</span></div>
+<ol class="k" style="margin-top:28px"><li><div><b>Epicardial arteries</b>Within interventional cardiology we are well equipped to diagnose and treat epicardial coronary disease, using tools such as Angio, FFR, IVUS, OCT, stents and balloons.</div></li><li><div><b>Microcirculation</b>We are less effective in understanding and treating disease related to the other 95% of the coronary vasculature – the microcirculation.</div></li>
+<li><div><b>Unexplained angina</b>30–50% of patients presenting with angina have no obstructive coronary artery disease at angiography.<sup>1</sup></div></li><li><div><b>Residual angina</b>Up to 30% of patients continue to have angina despite successful stent implantation.<sup>2</sup></div></li></ol></div>
+<div class="fig"><img src="assets/angio.jpg" alt="Coronary angiogram"><span class="pin" style="left:24%;top:20%">1</span><span class="pin" style="left:68%;top:58%">2</span>
+<p style="font:400 13px 'Roboto Condensed';margin-top:16px;color:var(--blue)">FIG. A – LEFT CORONARY ARTERY, ANGIOGRAPHIC VIEW. MICROVASCULAR BED NOT RESOLVED.</p>
+<div style="margin-top:28px"><b style="font:700 14px 'Roboto Condensed';text-transform:uppercase">The clinical need</b><p style="margin:8px 0 14px">Ability to separate epicardial disease… …from microvascular dysfunction at the point-of-care, in the cath lab.</p><a href="#" style="color:var(--blue);font-weight:500">See the technical solution: CoroFlow →</a></div></div></div>
+<div class="tb"><div><small>Issued by</small>Coroventis Research AB, Uppsala</div><div><small>Sheet</small>Clinical problem</div><div><small>Contact</small>info@coroventis.com</div><div><small>Rev</small>A</div></div>
+<ol class="refs"><li id="r1">Panza JA. Myocardial ischemia and the pains of the heart. N Engl J Med. 2002;346:1934–1935. doi:10.1056/NEJMp020047.</li><li id="r2">Arnold SV, Jang JS, Tang F, Graham G, Cohen DJ, Spertus JA. Prediction of residual angina after percutaneous coronary intervention. Eur Heart J Qual Care Clin Outcomes. 2015;1:23–30.</li></ol></div><a class="sv" href="index.html">08 · Ritning ↩</a></body></html>

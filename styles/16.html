@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coroventis – Uppsala</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Condensed:wght@300;400;700&family=Caveat:wght@700&display=swap" rel="stylesheet"><style>
+:root{--blue:#1c75bc;--ink:#383D41;--grey:#808891;--line:#E1E8EE;--paper:#f7f8f9;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Roboto,Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+.sv{position:fixed;right:12px;bottom:12px;z-index:99;font:500 11px/1 'Roboto Condensed',sans-serif;
+ letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#383D41;border:1px solid #E1E8EE;padding:8px 10px;text-decoration:none}
+
+body{background:var(--paper)}
+header{display:flex;justify-content:space-between;align-items:center;padding:28px 56px}
+.nav{display:flex;gap:24px;font-size:14px}.nav a{text-decoration:none;color:var(--grey)}
+.hero{padding:96px 56px 120px;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:end}
+h1{font:300 clamp(40px,5vw,70px)/1.06 Roboto;letter-spacing:-.02em}
+.hero p{font-size:18px;max-width:42ch;color:var(--ink)}
+.place{font:400 13px 'Roboto Condensed';letter-spacing:.14em;text-transform:uppercase;color:var(--grey);margin-bottom:28px;display:flex;gap:12px;align-items:center}
+.place::before{content:"";width:32px;height:1px;background:var(--grey)}
+.pic{margin:0 56px;display:grid;grid-template-columns:2fr 1fr;gap:16px}.pic img{width:100%;height:440px;object-fit:cover}
+.pic img+img{filter:grayscale(1)}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:96px 56px}
+.cards div{background:#fff;padding:28px;min-height:220px;display:flex;flex-direction:column}
+.cards h2{font:500 15px Roboto;margin-bottom:auto;padding-bottom:20px}.cards b{font:300 40px 'Roboto Condensed';color:var(--blue)}
+.need{background:#fff;padding:96px 56px;display:grid;grid-template-columns:1fr 1fr;gap:56px}
+.need p{font:300 28px/1.35 Roboto}.need a{color:var(--blue);display:inline-block;margin-top:20px}
+footer{padding:56px;display:grid;grid-template-columns:1fr 1fr 2fr;gap:40px;font-size:13px;color:var(--grey)}.refs{padding-left:16px}
+@media(max-width:900px){header,.hero,.cards,.need,footer{padding-left:16px;padding-right:16px}.pic{margin:0 16px;grid-template-columns:1fr}.pic img{height:280px}.nav{display:none}.hero,.need,footer{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.hero{padding-top:48px;padding-bottom:56px}}
+@media(max-width:520px){.cards{grid-template-columns:1fr}}
+</style></head>
+<body><header><img src="assets/logo.png" alt="Coroventis" width="160" height="30" class="logo"><nav class="nav"><a href="#">Home</a><a href="#">CoroFlow</a><a href="#">Measurements in depth</a><a href="#">Clinical Data</a><a href="#">About</a><a href="#">Support</a><a href="#">Contact</a></nav></header>
+<section class="hero"><div><p class="place">Uppsala, Sweden</p><h1>Do you see<br>the full picture?</h1></div><p>Coroventis Research is an independent, privately held company based in Uppsala, Sweden, focused on innovative cardiovascular research tools and product/market development.</p></section>
+<div class="pic"><img src="assets/px-3938022.jpg" alt="Researcher at a microscope"><img src="assets/angio.jpg" alt="Coronary angiogram"></div>
+<section class="cards"><div><h2>Epicardial tools</h2><b>Angio · FFR · IVUS · OCT</b></div><div><h2>Share of vasculature that is microcirculation</h2><b>95%</b></div>
+<div><h2>Angina without obstruction<sup>1</sup></h2><b>30–50%</b></div><div><h2>Angina after successful stenting<sup>2</sup></h2><b>Up to 30%</b></div></section>
+<section class="need"><p>We are less effective in understanding and treating disease related to the other 95% of the coronary vasculature – the microcirculation.</p><div><p>Ability to separate epicardial disease… …from microvascular dysfunction at the point-of-care, in the cath lab.</p><a href="#">See the technical solution: CoroFlow →</a></div></section>
+<footer><div>Coroventis AB<br>Ulls väg 29 A<br>756 51 Uppsala<br>Sweden</div><div>info@coroventis.com<br><span style="font-size:11px">Photo: Pexels</span></div><ol class="refs"><li id="r1">Panza JA. Myocardial ischemia and the pains of the heart. N Engl J Med. 2002;346:1934–1935. doi:10.1056/NEJMp020047.</li><li id="r2">Arnold SV, Jang JS, Tang F, Graham G, Cohen DJ, Spertus JA. Prediction of residual angina after percutaneous coronary intervention. Eur Heart J Qual Care Clin Outcomes. 2015;1:23–30.</li></ol></footer><a class="sv" href="index.html">16 · Uppsala ↩</a></body></html>

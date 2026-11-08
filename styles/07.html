@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coroventis – Mätkonsol</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Condensed:wght@300;400;700&family=Caveat:wght@700&display=swap" rel="stylesheet"><style>
+:root{--blue:#1c75bc;--ink:#383D41;--grey:#808891;--line:#E1E8EE;--paper:#f7f8f9;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Roboto,Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+.sv{position:fixed;right:12px;bottom:12px;z-index:99;font:500 11px/1 'Roboto Condensed',sans-serif;
+ letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#383D41;border:1px solid #E1E8EE;padding:8px 10px;text-decoration:none}
+
+body{background:#15181b;color:#cfd6dc;font-family:'Roboto Condensed',sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 24px;border-bottom:1px solid #2a3036;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.nav{display:flex;gap:2px}.nav a{text-decoration:none;padding:6px 10px;background:#1e2226;color:#808891}.nav a:first-child{background:#1c75bc;color:#fff}
+.screen{display:grid;grid-template-columns:2fr 1fr;gap:1px;background:#2a3036}
+.screen>*{background:#15181b;padding:28px}
+.tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:#808891;display:flex;justify-content:space-between}
+h1{font:300 clamp(36px,5vw,68px)/1.02 Roboto;color:#fff;margin:22px 0}
+.read{display:flex;flex-direction:column;gap:1px;background:#2a3036;padding:0}.read div{background:#15181b;padding:22px 28px;flex:1}
+.read b{display:block;font:300 60px/1 'Roboto Condensed';color:#fff;margin:8px 0}.read b.bl{color:#4da3e6}
+.read p{font:400 14px Roboto;color:#808891}
+.trace{grid-column:1/-1;padding:0}.trace img{width:100%;height:260px;object-fit:cover;object-position:60% 50%;filter:saturate(.8)}
+.log{grid-column:1/-1;font:400 15px/1.9 'Roboto Condensed'}.log span{color:#4da3e6;margin-right:16px}
+.need{padding:56px 24px;display:grid;grid-template-columns:200px 1fr;gap:24px;border-top:1px solid #2a3036}
+.need p{font:300 30px/1.3 Roboto;color:#fff;max-width:30ch}.need a{display:inline-block;margin-top:24px;background:#1c75bc;color:#fff;padding:12px 18px;text-decoration:none;font:700 13px 'Roboto Condensed';letter-spacing:.1em;text-transform:uppercase}
+footer{padding:24px;border-top:1px solid #2a3036;font:400 12px/1.6 Roboto;color:#808891;display:flex;gap:40px;flex-wrap:wrap}.refs{padding-left:16px;max-width:680px}
+@media(max-width:760px){.screen,.need{grid-template-columns:1fr}.nav{display:none}.screen>*{padding:20px 16px}.need,footer,header{padding-left:16px;padding-right:16px}}
+</style></head>
+<body><header><img src="assets/logo.png" alt="Coroventis" width="160" height="30" class="logo" style="filter:invert(1) hue-rotate(180deg)"><nav class="nav"><a href="#">Home</a><a href="#">CoroFlow</a><a href="#">Measurements in depth</a><a href="#">Clinical Data</a><a href="#">About</a><a href="#">Support</a><a href="#">Contact</a></nav></header>
+<div class="screen"><div><div class="tag"><span>Case review</span><span>Coronary tree · LCA</span></div><h1>Do you see<br>the full picture?</h1>
+<p style="font:400 16px/1.6 Roboto;max-width:52ch">Within interventional cardiology we are well equipped to diagnose and treat epicardial coronary disease, using tools such as Angio, FFR, IVUS, OCT, stents and balloons.</p></div>
+<div class="read"><div><span class="tag">Microcirculation share</span><b class="bl">95%</b><p>of the coronary vasculature.</p></div>
+<div><span class="tag">ANOCA [1]</span><b>30–50%</b><p>of patients presenting with angina have no obstructive coronary artery disease at angiography.</p></div><div><span class="tag">Residual angina [2]</span><b>≤30%</b><p>of patients continue to have angina despite successful stent implantation.</p></div></div>
+<div class="trace"><img src="assets/ffr.jpg" alt="Pressure tracing from a physiology console"></div>
+<div class="log"><span>01</span>Angio · FFR · IVUS · OCT → epicardial: resolved<br><span>02</span>Microvascular function → not assessed<br><span>03</span>Patient leaves with symptoms → unexplained</div></div>
+<section class="need"><div class="tag">The clinical need</div><div><p>Ability to separate epicardial disease… …from microvascular dysfunction at the point-of-care, in the cath lab.</p><a href="#">See the technical solution: CoroFlow</a></div></section>
+<footer><div>Coroventis AB<br>Ulls väg 29 A<br>756 51 Uppsala<br>Sweden</div><ol class="refs"><li id="r1">Panza JA. Myocardial ischemia and the pains of the heart. N Engl J Med. 2002;346:1934–1935. doi:10.1056/NEJMp020047.</li><li id="r2">Arnold SV, Jang JS, Tang F, Graham G, Cohen DJ, Spertus JA. Prediction of residual angina after percutaneous coronary intervention. Eur Heart J Qual Care Clin Outcomes. 2015;1:23–30.</li></ol></footer><a class="sv" href="index.html">07 · Mätkonsol ↩</a></body></html>

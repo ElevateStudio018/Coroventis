@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coroventis – Specifikationsblad</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Condensed:wght@300;400;700&family=Caveat:wght@700&display=swap" rel="stylesheet"><style>
+:root{--blue:#1c75bc;--ink:#383D41;--grey:#808891;--line:#E1E8EE;--paper:#f7f8f9;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Roboto,Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+.sv{position:fixed;right:12px;bottom:12px;z-index:99;font:500 11px/1 'Roboto Condensed',sans-serif;
+ letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#383D41;border:1px solid #E1E8EE;padding:8px 10px;text-decoration:none}
+
+body{background:var(--paper)}
+.wrap{max-width:980px;margin:0 auto;padding:40px 24px}
+header{display:flex;justify-content:space-between;align-items:center;padding-bottom:20px}
+.nav{display:flex;gap:14px;font:400 13px 'Roboto Condensed';flex-wrap:wrap}.nav a{text-decoration:none;color:var(--grey)}
+.card{background:#fff;border:1px solid var(--line)}
+.hd{display:flex;justify-content:space-between;align-items:end;padding:28px;border-bottom:3px solid var(--blue);gap:24px;flex-wrap:wrap}
+.hd small{font:400 12px 'Roboto Condensed';letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+h1{font:700 32px/1.1 Roboto;margin-top:4px}.hd span{font:700 12px 'Roboto Condensed';color:var(--blue);letter-spacing:.1em;text-transform:uppercase}
+dl{display:grid;grid-template-columns:240px 1fr}
+dt,dd{padding:16px 28px;border-bottom:1px solid var(--line)}
+dt{font:700 13px 'Roboto Condensed';text-transform:uppercase;letter-spacing:.06em;color:var(--grey);background:#fbfcfd}
+dd b{font:700 26px 'Roboto Condensed';color:var(--blue);margin-right:10px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}.tools span{border:1px solid var(--line);padding:4px 10px;font:400 13px 'Roboto Condensed'}
+.imgs{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border-bottom:1px solid var(--line)}.imgs img{width:100%;height:180px;object-fit:cover}
+.ft{padding:20px 28px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.ft a{background:var(--blue);color:#fff;padding:12px 18px;text-decoration:none;font-weight:500}
+.refs{font-size:12px;color:var(--grey);padding:16px 28px 16px 44px;border-top:1px solid var(--line)}
+footer{font-size:12px;color:var(--grey);padding:20px 0;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+@media(max-width:640px){.wrap{padding:16px}.nav{display:none}dl{grid-template-columns:1fr}dt{border-bottom:0;padding-bottom:4px}dd{padding-top:4px}.imgs{grid-template-columns:1fr}.hd,.ft{padding:20px 16px}dt,dd{padding-left:16px;padding-right:16px}}
+</style></head>
+<body><div class="wrap"><header><img src="assets/logo.png" alt="Coroventis" width="160" height="30" class="logo"><nav class="nav"><a href="#">Home</a><a href="#">CoroFlow</a><a href="#">Measurements in depth</a><a href="#">Clinical Data</a><a href="#">About</a><a href="#">Support</a><a href="#">Contact</a></nav></header><div class="card">
+<div class="hd"><div><small>Clinical problem statement</small><h1>Do you see the full picture?</h1></div><span>Doc · CP-01</span></div>
+<div class="imgs"><img src="assets/ivus.jpg" alt="IVUS cross-section"><img src="assets/oct.jpg" alt="OCT cross-section"><img src="assets/ffr.jpg" alt="Pressure tracing"></div>
+<dl><dt>Current tools</dt><dd><div class="tools"><span>Angio</span><span>FFR</span><span>IVUS</span><span>OCT</span><span>Stents</span><span>Balloons</span></div></dd>
+<dt>Covers</dt><dd>Epicardial coronary disease – about 5% of the vasculature.</dd>
+<dt>Gap</dt><dd>We are less effective in understanding and treating disease related to the other 95% of the coronary vasculature – the microcirculation.</dd>
+<dt>Unexplained angina</dt><dd><b>30–50%</b>of patients presenting with angina have no obstructive coronary artery disease at angiography.<sup>1</sup></dd>
+<dt>Residual angina</dt><dd><b>Up to 30%</b>of patients continue to have angina despite successful stent implantation.<sup>2</sup></dd>
+<dt>Clinical need</dt><dd>Ability to separate epicardial disease… …from microvascular dysfunction at the point-of-care, in the cath lab.</dd>
+<dt>Goal</dt><dd>Provide a complete diagnosis with a tailored patient treatment strategy.</dd></dl>
+<div class="ft"><span style="font-size:14px">Technical solution</span><a href="#">CoroFlow →</a></div><ol class="refs"><li id="r1">Panza JA. Myocardial ischemia and the pains of the heart. N Engl J Med. 2002;346:1934–1935. doi:10.1056/NEJMp020047.</li><li id="r2">Arnold SV, Jang JS, Tang F, Graham G, Cohen DJ, Spertus JA. Prediction of residual angina after percutaneous coronary intervention. Eur Heart J Qual Care Clin Outcomes. 2015;1:23–30.</li></ol></div>
+<footer><span>Coroventis Research is an independent, privately held company based in Uppsala, Sweden, focused on innovative cardiovascular research tools and product/market development.</span><span>info@coroventis.com</span></footer></div><a class="sv" href="index.html">12 · Specifikationsblad ↩</a></body></html>

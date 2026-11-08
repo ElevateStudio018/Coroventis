@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coroventis – Schweizisk grid</title><link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&family=Roboto+Condensed:wght@300;400;700&family=Caveat:wght@700&display=swap" rel="stylesheet"><style>
+:root{--blue:#1c75bc;--ink:#383D41;--grey:#808891;--line:#E1E8EE;--paper:#f7f8f9;--white:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:Roboto,Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.55}
+img{display:block;max-width:100%}
+a{color:inherit}
+.sv{position:fixed;right:12px;bottom:12px;z-index:99;font:500 11px/1 'Roboto Condensed',sans-serif;
+ letter-spacing:.08em;text-transform:uppercase;background:#fff;color:#383D41;border:1px solid #E1E8EE;padding:8px 10px;text-decoration:none}
+
+.g{display:grid;grid-template-columns:repeat(12,1fr);gap:0 20px;padding:0 32px}
+header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:4px solid var(--blue)}
+.nav{display:flex;gap:18px;font:400 13px 'Roboto Condensed';text-transform:uppercase;letter-spacing:.04em}.nav a{text-decoration:none}
+h1{grid-column:1/-1;font:700 clamp(48px,11vw,168px)/.86 'Roboto Condensed';text-transform:uppercase;letter-spacing:-.03em;margin:48px 0 40px}
+h1 span{color:var(--blue)}
+.lbl{grid-column:span 3;font:700 12px 'Roboto Condensed';text-transform:uppercase;letter-spacing:.1em;padding-top:12px;border-top:1px solid var(--ink)}
+.txt{grid-column:span 9;font:300 24px/1.35 Roboto;padding:10px 0 40px;border-top:1px solid var(--ink)}
+.n{grid-column:span 6;border-top:1px solid var(--ink);padding:14px 0 40px}
+.n b{display:block;font:700 clamp(56px,8vw,120px)/1 'Roboto Condensed';color:var(--blue);letter-spacing:-.02em}
+.n p{max-width:36ch;margin-top:10px}
+.need{grid-column:1/-1;background:var(--blue);color:#fff;margin:0 -32px;padding:56px 32px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
+.need h2{grid-column:span 3;font:700 13px 'Roboto Condensed';text-transform:uppercase;letter-spacing:.1em}
+.need p{grid-column:span 9;font:300 clamp(26px,3.4vw,44px)/1.15 Roboto}
+.need a{grid-column:4/-1;font:700 15px 'Roboto Condensed';text-transform:uppercase;letter-spacing:.06em}
+footer{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:32px 0 60px;font-size:13px}
+footer .refs{grid-column:span 2;padding-left:16px;color:var(--grey)}
+@media(max-width:760px){.g{padding:0 16px;gap:0}.nav{display:none}.lbl,.txt,.n{grid-column:1/-1}.txt{font-size:19px}.need{margin:0 -16px;padding:40px 16px}.need *{grid-column:1/-1!important}footer{grid-template-columns:1fr}footer .refs{grid-column:auto}}
+</style></head>
+<body><div class="g"><header><img src="assets/logo.png" alt="Coroventis" width="160" height="30" class="logo"><nav class="nav"><a href="#">Home</a><a href="#">CoroFlow</a><a href="#">Measurements in depth</a><a href="#">Clinical Data</a><a href="#">About</a><a href="#">Support</a><a href="#">Contact</a></nav></header>
+<h1>Do you see<br><span>the full picture?</span></h1>
+<div class="lbl">Epicardial</div><p class="txt">Within interventional cardiology we are well equipped to diagnose and treat epicardial coronary disease, using tools such as Angio, FFR, IVUS, OCT, stents and balloons.</p>
+<div class="lbl">Microcirculation</div><p class="txt">We are less effective in understanding and treating disease related to the other 95% of the coronary vasculature – the microcirculation.</p>
+<div class="n"><b>30–50%</b><p>of patients presenting with angina have no obstructive coronary artery disease at angiography.<sup>1</sup></p></div>
+<div class="n"><b>Up to 30%</b><p>of patients continue to have angina despite successful stent implantation.<sup>2</sup></p></div>
+<section class="need"><h2>The clinical need</h2><p>Ability to separate epicardial disease…<br>…from microvascular dysfunction at the point-of-care, in the cath lab.</p><a href="#">See the technical solution: CoroFlow →</a></section>
+<footer><div><img src="assets/logo.png" alt="Coroventis" width="160" height="30" class="logo"></div><div>Coroventis AB<br>Ulls väg 29 A<br>756 51 Uppsala<br>Sweden<br>info@coroventis.com</div><ol class="refs"><li id="r1">Panza JA. Myocardial ischemia and the pains of the heart. N Engl J Med. 2002;346:1934–1935. doi:10.1056/NEJMp020047.</li><li id="r2">Arnold SV, Jang JS, Tang F, Graham G, Cohen DJ, Spertus JA. Prediction of residual angina after percutaneous coronary intervention. Eur Heart J Qual Care Clin Outcomes. 2015;1:23–30.</li></ol></footer></div><a class="sv" href="index.html">02 · Schweizisk grid ↩</a></body></html>
