@@ -23,7 +23,7 @@ header:not(.solid) .logo{color:#fff}header.solid{background:rgba(255,255,255,.95
 .hero{position:relative;height:100svh;min-height:620px;overflow:hidden;color:#fff}
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:brightness(.82) saturate(.9)}
 .hero::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,30,60,.45),transparent 60%)}
-.hero .txt{position:absolute;left:clamp(20px,5vw,72px);top:38%;z-index:3}
+.hero .txt{position:absolute;left:clamp(20px,14vw,240px);top:50%;transform:translateY(-55%);z-index:3}
 .hero h1{font-weight:600;font-size:clamp(44px,6.4vw,104px);line-height:1.02;letter-spacing:-.02em;max-width:11ch}
 .pill{display:inline-block;margin-top:36px;background:var(--navy);color:#fff;font-weight:600;font-size:clamp(15px,1.3vw,20px);padding:18px 42px;border-radius:99px;transition:background .2s}
 .pill:hover{background:var(--blue)}
@@ -44,14 +44,14 @@ h2{font-weight:600;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.02em;color:
 .card{flex:0 0 auto;scroll-snap-align:start;position:relative;width:clamp(270px,24vw,370px);aspect-ratio:37/60;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:30px;color:#fff;transition:transform .35s}
 .card:hover{transform:scale(1.02)}
 .card{isolation:isolate}.card img{z-index:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
-.card::before{content:"";position:absolute;inset:0;background:var(--c);mix-blend-mode:multiply;opacity:.9;z-index:1}.card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 45%)}
+.card::before{content:"";position:absolute;inset:0;background:var(--blue);mix-blend-mode:multiply;opacity:.9;z-index:1}.card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 45%)}
 .card>*{position:relative;z-index:2}
 .card small{font-weight:500;font-size:15px}
 .card p{font-weight:600;font-size:clamp(22px,2vw,30px);line-height:1.15;margin-top:12px}
 .card .go{align-self:flex-end;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center;transition:transform .3s}
 .card:hover .go{transform:rotate(45deg)}
 .ctrl{display:flex;gap:10px}
-.ctrl button{width:46px;height:46px;border-radius:50%;border:0;background:var(--red);color:#fff;font-size:18px;cursor:pointer}
+.ctrl button{width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:18px;cursor:pointer}
 .ctrl button:disabled{opacity:.3}
 /* find */
 .find{position:relative;margin-top:110px;height:560px;background:#e9edf2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg stroke='%23fff' stroke-width='6' fill='none'%3E%3Cpath d='M0 60 L240 90 M0 180 L240 150 M70 0 L50 240 M190 0 L170 240'/%3E%3C/g%3E%3Cg stroke='%23d5dbe3' stroke-width='2' fill='none'%3E%3Cpath d='M0 20 L240 40 M120 0 L130 240 M0 120 L240 110 M0 220 L240 200'/%3E%3C/g%3E%3C/svg%3E");overflow:hidden}
@@ -84,28 +84,26 @@ footer .logo{color:#fff}
 footer h6{font-weight:600;font-size:15px;margin-bottom:14px}
 footer a{display:block;opacity:.75;font-size:14px;line-height:2}
 footer .legal{margin-top:60px;font-size:13px;opacity:.6}
-@media(max-width:860px){.search{display:none}.pillars,.blog .grid,footer .cols{grid-template-columns:1fr}.pillars{padding:32px}.find .dome{width:520px}.zip{width:280px}.hero .txt{top:30%}}
+@media(max-width:860px){.search{display:none}.pillars,.blog .grid,footer .cols{grid-template-columns:1fr}.pillars{padding:32px}.find .dome{width:520px}.zip{width:280px}.hero .txt{left:24px}}
 @media(prefers-reduced-motion:reduce){.shapes>*{animation:none;opacity:1}}
+html{scroll-behavior:smooth}section{scroll-margin-top:90px}
+.menu{position:fixed;inset:0;z-index:40;background:#fff;display:flex;flex-direction:column;justify-content:center;padding-left:clamp(24px,14vw,240px);gap:6px;opacity:0;pointer-events:none;transition:opacity .3s}
+.menu a{font-weight:600;font-size:clamp(34px,4vw,56px);color:var(--navy)}.menu a:hover{color:var(--blue)}
+body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}body.open header .logo{color:var(--navy)}
+.search button span{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff}
+.zip button span{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff}
 </style></head><body>
-<header id="hd"><a class="logo" href="#">coro<i></i>entis</a>
-<div class="tools"><a class="search" href="#">Search products<span>⌕</span></a><button class="burger" aria-label="Menu"><b></b></button></div></header>
+<header id="hd"><a class="logo" href="#top">coro<i></i>entis</a>
+<div class="tools"><form class="search" onsubmit="event.preventDefault();go(this.q.value)"><input name="q" placeholder="Search" aria-label="Search" style="border:0;outline:0;font:inherit;color:inherit;width:130px;background:none"><button style="border:0;background:none;cursor:pointer;padding:0"><span>⌕</span></button></form><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')"><b></b></button></div></header>
 
-<section class="hero">
+<nav class="menu" onclick="if(event.target.tagName=='A')document.body.classList.remove('open')"><a href="#top">Home</a><a href="#solutions">Solutions</a><a href="#about">About us</a><a href="#lab">From the lab</a><a href="#find">Contact</a></nav>
+<section class="hero" id="top">
   <img src="or.jpg" alt="Interventional cardiologists performing a procedure">
   <div class="txt"><h1>See the whole heart</h1><a class="pill" href="#solutions">Our solutions</a></div>
-  <div class="shapes" aria-hidden="true">
-    <svg style="left:43%;bottom:6%;width:9vw;animation-delay:.5s" viewBox="0 0 100 100"><path d="M100 0A100 100 0 0 0 0 100h100z" fill="var(--orange)"/></svg>
-    <svg style="left:43%;bottom:-3%;width:9vw;animation-delay:.6s" viewBox="0 0 100 100"><path d="M0 0h100A100 100 0 0 1 0 100z" fill="var(--pink)"/></svg>
-    <svg style="left:54%;bottom:15%;width:10vw;animation-delay:.7s" viewBox="0 0 100 100"><path d="M0 0h100L0 100h100z" fill="var(--red)"/><path d="M0 0h100L50 50zM0 100h100L50 50z" fill="var(--teal)"/></svg>
-    <svg style="left:68%;bottom:20%;width:10vw;animation-delay:.8s" viewBox="0 0 100 100"><path d="M0 0h100L50 100z" fill="var(--orange)"/></svg>
-    <svg style="left:77%;bottom:14%;width:9.5vw;animation-delay:.9s" viewBox="0 0 100 100"><path d="M50 0a50 50 0 0 0 0 100z" fill="var(--orange)"/><path d="M50 0a50 50 0 0 1 0 100z" fill="var(--red)"/></svg>
-    <svg style="left:29%;bottom:-2%;width:9vw;animation-delay:1s" viewBox="0 0 100 100"><path d="M0 0h100L60 100z" fill="var(--teal)"/></svg>
-    <svg style="right:-1%;bottom:-2%;width:8vw;animation-delay:1.1s" viewBox="0 0 100 100"><path d="M0 10L100 0v100H10z" fill="var(--pink)"/></svg>
-  </div>
-  <svg class="curve" viewBox="0 0 1440 400" preserveAspectRatio="none" style="height:36vh"><path d="M1440 0C1300 230 900 300 0 400H1440z" fill="#fff"/></svg>
+    <svg class="curve" viewBox="0 0 1440 400" preserveAspectRatio="none" style="height:36vh"><path d="M1440 0C1300 230 900 300 0 400H1440z" fill="#fff"/></svg>
 </section>
 
-<section class="wrap intro">
+<section class="wrap intro" id="about">
   <p>We are a <strong>Swedish medtech company</strong>,<br>and a new way of understanding the coronary circulation.</p>
   <p class="values">Precision<br>Simplicity<br>Evidence</p>
 </section>
@@ -114,44 +112,43 @@ footer .legal{margin-top:60px;font-size:13px;opacity:.6}
   <div class="wrap cats-head"><h2>Get to know Coroventis</h2>
   <div class="ctrl"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
   <div class="track" id="track">
-    <a class="card" href="#" style="--c:var(--teal)"><img src="micro.jpg" alt=""><div><small>Microcirculation</small><p>95% of the coronary tree, made measurable.</p></div><span class="go">↗</span></a>
-    <a class="card" href="#" style="--c:var(--red)"><img src="angio.jpg" alt=""><div><small>Diagnostics</small><p>Answers for angina without obstruction.</p></div><span class="go">↗</span></a>
-    <a class="card" href="#" style="--c:var(--blue)"><img src="lab.jpg" alt=""><div><small>Technology</small><p>Continuous thermodilution, made simple.</p></div><span class="go">↗</span></a>
-    <a class="card" href="#" style="--c:var(--orange)"><img src="or.jpg" alt=""><div><small>Cath lab</small><p>Built into the workflow you already have.</p></div><span class="go">↗</span></a>
-    <a class="card" href="#" style="--c:var(--pink)"><img src="micro.jpg" alt=""><div><small>Evidence</small><p>Backed by ESC 2024 guidelines.</p></div><span class="go">↗</span></a>
+    <a class="card" href="#about" ><img src="micro.jpg" alt=""><div><small>Microcirculation</small><p>95% of the coronary tree, made measurable.</p></div><span class="go">↗</span></a>
+    <a class="card" href="#about" ><img src="angio.jpg" alt=""><div><small>Diagnostics</small><p>Answers for angina without obstruction.</p></div><span class="go">↗</span></a>
+    <a class="card" href="#about" ><img src="lab.jpg" alt=""><div><small>Technology</small><p>Continuous thermodilution, made simple.</p></div><span class="go">↗</span></a>
+    <a class="card" href="#about" ><img src="or.jpg" alt=""><div><small>Cath lab</small><p>Built into the workflow you already have.</p></div><span class="go">↗</span></a>
+    <a class="card" href="#about" ><img src="micro.jpg" alt=""><div><small>Evidence</small><p>Backed by ESC 2024 guidelines.</p></div><span class="go">↗</span></a>
   </div>
 </section>
 
 <section class="find" id="find">
   <div id="pins"></div>
   <div class="dome"><p>Coroventis is distributed worldwide by Abbott.<br>Find your nearest representative.</p>
-  <div class="zip">Country or city<span>→</span></div></div>
+  <form class="zip" onsubmit="event.preventDefault();location.href='https://www.cardiovascular.abbott/int/en/contact-us.html'"><input placeholder="Country or city" aria-label="Country or city" style="border:0;outline:0;font:inherit;color:inherit;background:none"><button style="border:0;background:none;cursor:pointer"><span>→</span></button></form></div>
 </section>
 
 <section class="wrap mission">
   <h3>At Coroventis our priority is<br>clarity in every measurement.</h3>
-  <div class="icons" aria-hidden="true"></div>
-  <div class="pillars">
+    <div class="pillars">
     <div><div class="ic">◆</div><h4>Constant precision</h4><p>Absolute flow and resistance, measured the same way every time.</p></div>
     <div><div class="ic">+</div><h4>Innovation for cardiology</h4><p>We put science at the service of the cath lab and the patient.</p></div>
     <div><div class="ic">✓</div><h4>Trust and safety</h4><p>CE marked and FDA cleared, built on peer-reviewed evidence.</p></div>
   </div>
 </section>
 
-<section class="wrap blog">
-  <div class="cats-head" style="margin:0"><h2>From the lab</h2><a class="link" href="#">See all articles</a></div>
+<section class="wrap blog" id="lab">
+  <div class="cats-head" style="margin:0"><h2>From the lab</h2><a class="link" href="#lab">See all articles</a></div>
   <div class="grid">
-    <a class="post" href="#"><img src="angio.jpg" alt=""><h5>What the angiogram doesn't show</h5><p>Why up to half of patients with angina have open arteries.</p></a>
-    <a class="post" href="#"><img src="micro.jpg" alt=""><h5>MRR explained in five minutes</h5><p>Microvascular resistance reserve and how it is measured.</p></a>
-    <a class="post" href="#"><img src="lab.jpg" alt=""><h5>ESC 2024 and coronary function testing</h5><p>What the new class I recommendation means for your lab.</p></a>
+    <a class="post" href="#about"><img src="angio.jpg" alt=""><h5>What the angiogram doesn't show</h5><p>Why up to half of patients with angina have open arteries.</p></a>
+    <a class="post" href="#about"><img src="micro.jpg" alt=""><h5>MRR explained in five minutes</h5><p>Microvascular resistance reserve and how it is measured.</p></a>
+    <a class="post" href="#about"><img src="lab.jpg" alt=""><h5>ESC 2024 and coronary function testing</h5><p>What the new class I recommendation means for your lab.</p></a>
   </div>
 </section>
 
 <footer><div class="wrap"><div class="cols">
   <div><a class="logo" href="#">coro<i></i>entis</a><p style="opacity:.7;font-size:14px;margin-top:16px;line-height:1.6">Coroventis Research AB<br>Ulls väg 29 A, Uppsala, Sweden</p></div>
-  <div><h6>Solutions</h6><a href="#">CoroFlow</a><a href="#">Indices</a><a href="#">Training</a></div>
-  <div><h6>Company</h6><a href="#">About us</a><a href="#">Evidence</a><a href="#">Contact</a></div>
-  <div><h6>Follow us</h6><a href="#">LinkedIn</a><a href="#">YouTube</a></div>
+  <div><h6>Solutions</h6><a href="#solutions">CoroFlow</a><a href="#solutions">Indices</a><a href="#solutions">Training</a></div>
+  <div><h6>Company</h6><a href="#about">About us</a><a href="#lab">Evidence</a><a href="#find">Contact</a></div>
+  <div><h6>Follow us</h6><a href="https://www.linkedin.com/company/coroventis" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a></div>
 </div><p class="legal">© 2026 Coroventis Research AB</p></div></footer>
 
 <script>
@@ -161,7 +158,7 @@ const step=()=>t.querySelector('.card').offsetWidth+24;
 p.onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});n.onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
 const up=()=>{p.disabled=t.scrollLeft<5;n.disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-5};t.addEventListener('scroll',up);up();
 const pins=document.getElementById('pins');[[18,20],[28,45],[35,30],[44,18],[52,40],[60,25],[66,48],[74,15],[82,35],[12,60],[88,58],[40,58]].forEach(([x,y])=>{const d=document.createElement('i');d.className='pin';d.style.left=x+'%';d.style.top=y+'%';pins.appendChild(d)});
-const c=['var(--red)','var(--teal)','var(--orange)','var(--pink)','var(--navy)'],ic=document.querySelector('.icons');
-for(let i=0;i<11;i++){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 10 10');s.style.cssText='width:22px;height:22px';s.innerHTML=i%3==0?`<circle cx="5" cy="5" r="5" fill="${c[i%5]}"/>`:i%3==1?`<path d="M0 0h10L5 10z" fill="${c[i%5]}"/>`:`<path d="M0 0h10v10z" fill="${c[i%5]}"/><path d="M0 0v10h10z" fill="${c[(i+1)%5]}"/>`;ic.appendChild(s)}
+function go(q){q=q.toLowerCase();const m={flow:'#solutions',mrr:'#lab',esc:'#lab',contact:'#find',abbott:'#find',about:'#about'};location.hash=Object.keys(m).find(k=>q.includes(k))?m[Object.keys(m).find(k=>q.includes(k))]:'#solutions'}
+addEventListener('keydown',e=>{if(e.key=='Escape')document.body.classList.remove('open')})
 </script>
 </body></html>
