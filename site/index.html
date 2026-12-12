@@ -57,7 +57,7 @@ h2{font-weight:600;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.02em;color:
 .find{position:relative;height:560px;background:#e9edf2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg stroke='%23fff' stroke-width='6' fill='none'%3E%3Cpath d='M0 60 L240 90 M0 180 L240 150 M70 0 L50 240 M190 0 L170 240'/%3E%3C/g%3E%3Cg stroke='%23d5dbe3' stroke-width='2' fill='none'%3E%3Cpath d='M0 20 L240 40 M120 0 L130 240 M0 120 L240 110 M0 220 L240 200'/%3E%3C/g%3E%3C/svg%3E");overflow:hidden}
 .pin{position:absolute;width:30px;height:38px;background:var(--navy);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
 .pin::after{content:"";position:absolute;inset:9px;background:#fff;border-radius:50%}
-.find .dome{position:absolute;left:50%;bottom:-260px;transform:translateX(-50%);width:760px;height:500px;background:#fff;border-radius:50%;text-align:center;padding-top:70px}
+.find .dome{z-index:2;position:absolute;left:50%;bottom:-260px;transform:translateX(-50%);width:760px;height:500px;background:#fff;border-radius:50%;text-align:center;padding-top:70px}
 .find .dome p{font-weight:600;color:var(--navy);font-size:18px;line-height:1.4}
 .zip{margin:22px auto 0;display:flex;align-items:center;justify-content:space-between;width:340px;border:1px solid #dde3ea;border-radius:99px;padding:8px 8px 8px 28px;font-weight:500;color:#6b7280}
 .zip span{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
@@ -71,7 +71,7 @@ h2{font-weight:600;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.02em;color:
 .pillars p{color:var(--grey);font-size:15px;line-height:1.6}
 .ic{width:54px;height:54px;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;color:var(--navy);font-weight:600}
 /* blog */
-.blog{padding-bottom:120px}
+.blog{padding-top:110px;padding-bottom:120px}
 .blog .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:40px}
 .post img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:20px;transition:transform .4s}
 .post:hover img{transform:scale(1.03)}
@@ -84,7 +84,7 @@ footer .logo{color:#fff}
 footer h6{font-weight:600;font-size:15px;margin-bottom:14px}
 footer a{display:block;opacity:.75;font-size:14px;line-height:2}
 footer .legal{margin-top:60px;font-size:13px;opacity:.6}
-@media(max-width:860px){.search{display:none}.pillars,.blog .grid,footer .cols{grid-template-columns:1fr}.pillars{padding:32px}.find .dome{width:520px}.zip{width:280px}.hero .txt{left:24px}}
+@media(max-width:860px){.search{display:none}.pillars,.blog .grid,footer .cols{grid-template-columns:1fr}.pillars{padding:32px}.find .dome{z-index:2;width:520px}.zip{width:280px}.hero .txt{left:24px}}
 @media(prefers-reduced-motion:reduce){.shapes>*{animation:none;opacity:1}}
 html{scroll-behavior:smooth}section{scroll-margin-top:90px}
 .menu{position:fixed;inset:0;z-index:40;background:#fff;display:flex;flex-direction:column;justify-content:center;padding-left:clamp(24px,14vw,240px);gap:6px;opacity:0;pointer-events:none;transition:opacity .3s}
@@ -186,19 +186,12 @@ body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}b
 </section>
 
 <section class="find" id="find">
-  <div id="pins"></div>
-  <div class="dome"><p>Coroventis is distributed worldwide by Abbott.<br>Find your nearest representative.</p>
-  <form class="zip" onsubmit="event.preventDefault();location.href='https://www.cardiovascular.abbott/int/en/contact-us.html'"><input placeholder="Country or city" aria-label="Country or city" style="border:0;outline:0;font:inherit;color:inherit;background:none"><button style="border:0;background:none;cursor:pointer"><span>→</span></button></form></div>
+  <iframe title="Coroventis, Ulls väg 29 A, Uppsala" src="https://www.openstreetmap.org/export/embed.html?bbox=17.610%2C59.805%2C17.700%2C59.830&amp;layer=mapnik&amp;marker=59.8170%2C17.6560" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(.9) brightness(1.05)"></iframe>
+  <div class="dome"><p>Coroventis Research AB<br>Ulls väg 29 A, Uppsala, Sweden</p>
+  <p style="font-weight:400;color:var(--grey);font-size:15px;margin-top:8px">Questions about our technology? Leave your email and we'll get back to you.</p>
+  <form class="zip" onsubmit="event.preventDefault();location.href='mailto:info@coroventis.se?subject=Contact%20from%20website&body=Please%20contact%20me%20at%20'+encodeURIComponent(this.e.value)"><input name="e" type="email" required placeholder="Your email" aria-label="Your email" style="border:0;outline:0;font:inherit;color:inherit;background:none;width:100%"><button style="border:0;background:none;cursor:pointer"><span>→</span></button></form></div>
 </section>
 
-<section class="wrap mission">
-  <h3>At Coroventis our priority is<br>clarity in every measurement.</h3>
-    <div class="pillars">
-    <div><div class="ic">◆</div><h4>Constant precision</h4><p>Absolute flow and resistance, measured the same way every time.</p></div>
-    <div><div class="ic">+</div><h4>Innovation for cardiology</h4><p>We put science at the service of the cath lab and the patient.</p></div>
-    <div><div class="ic">✓</div><h4>Trust and safety</h4><p>CE marked and FDA cleared, built on peer-reviewed evidence.</p></div>
-  </div>
-</section>
 
 <section class="wrap blog" id="lab">
   <div class="cats-head" style="margin:0"><h2>From the lab</h2><a class="link" href="#lab">See all articles</a></div>
@@ -222,7 +215,6 @@ const t=document.getElementById('track'),p=document.getElementById('prev'),n=doc
 const step=()=>t.querySelector('.card').offsetWidth+24;
 p.onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});n.onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
 const up=()=>{p.disabled=t.scrollLeft<5;n.disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-5};t.addEventListener('scroll',up);up();
-const pins=document.getElementById('pins');[[18,20],[28,45],[35,30],[44,18],[52,40],[60,25],[66,48],[74,15],[82,35],[12,60],[88,58],[40,58]].forEach(([x,y])=>{const d=document.createElement('i');d.className='pin';d.style.left=x+'%';d.style.top=y+'%';pins.appendChild(d)});
 function go(q){q=q.toLowerCase();const m={flow:'#solutions',mrr:'#lab',esc:'#lab',contact:'#find',abbott:'#find',about:'#about'};location.hash=Object.keys(m).find(k=>q.includes(k))?m[Object.keys(m).find(k=>q.includes(k))]:'#solutions'}
 addEventListener('keydown',e=>{if(e.key=='Escape')document.body.classList.remove('open')})
 </script>
