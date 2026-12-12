@@ -174,11 +174,34 @@ article:hover .hwi>img{transform:scale(1.05)}
 .bar i{position:relative;height:6px;border-radius:9px;background:rgba(255,255,255,.18)}.bar u{position:absolute;inset:0 auto 0 0;border-radius:9px;background:#7CFFA0}
 .bar.bad u{background:#ffb37a}.bar s{position:absolute;top:-4px;width:2px;height:14px;background:#fff}
 .bar b{font-weight:500;text-align:right}
+.ixw{background:#f5f5f4;padding:0 0 120px}
+.ixg{display:grid;grid-template-columns:1fr 1.15fr;gap:40px;align-items:stretch}
+.ixl{display:flex;flex-direction:column}
+.ixl button{all:unset;cursor:pointer;display:grid;grid-template-columns:44px 1fr;column-gap:12px;padding:24px 0;border-top:1px solid #dcdcd8;transition:opacity .3s}
+.ixl button:last-child{border-bottom:1px solid #dcdcd8}
+.ixl button:not(.on){opacity:.45}.ixl button:hover{opacity:1}
+.ixl span{grid-row:span 3;font-size:14px;color:#1c75bc;font-weight:500;padding-top:8px}
+.ixl b{font-weight:500;font-size:34px;letter-spacing:-.02em;color:#111;line-height:1}
+.ixl em{font-style:normal;color:#555;margin-top:6px}
+.ixl p{max-height:0;overflow:hidden;color:#555;line-height:1.6;transition:max-height .4s,margin .4s}
+.ixl .on p{max-height:80px;margin-top:10px}
+.ixv{position:relative;border-radius:20px;overflow:hidden;min-height:520px;background:#0b5fa5}
+.ixv>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.6) brightness(.9)}
+.ixv::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(18,110,190,.55),rgba(30,130,210,.35));mix-blend-mode:multiply}
+.ixp{position:absolute!important;left:8%;right:8%;bottom:8%;z-index:2;gap:22px}
+.ixp .row{display:flex;justify-content:space-between}
+.ixp b{display:block;font-weight:500;font-size:64px;letter-spacing:-.03em;line-height:1}.ixp small{opacity:.8;font-size:15px}
+.scale i{position:relative;display:block;height:10px;border-radius:9px;background:rgba(255,255,255,.18)}
+.scale u{position:absolute;inset:0 auto 0 0;border-radius:9px;background:linear-gradient(90deg,#ffb37a,#7CFFA0);transition:all .5s}
+.scale s{position:absolute;top:-6px;width:2px;height:22px;background:#fff;transition:left .5s}
+.scale .lbl{display:flex;justify-content:space-between;font-size:12px;opacity:.8;margin-top:10px}
+.ixp p{font-size:15px;line-height:1.55;opacity:.9}
+@media(max-width:860px){.ixg{grid-template-columns:1fr}.ixv{min-height:440px}}
 </style></head><body>
 <header id="hd"><a class="logo" href="#top"><span class="wm">Coro<svg class="vm" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 0 40 28H32L20 11 8 28H0z" fill="#1c75bc"/><path d="M0 28h13l7 15 7-15h13L20 64z" fill="currentColor"/></svg>entis</span></a>
 <div class="tools"><form class="search" onsubmit="event.preventDefault();go(this.q.value)"><input name="q" placeholder="Search" aria-label="Search" style="border:0;outline:0;font:inherit;color:inherit;width:130px;background:none"><button style="border:0;background:none;cursor:pointer;padding:0"><span>⌕</span></button></form><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')"><b></b></button></div></header>
 
-<nav class="menu" onclick="if(event.target.tagName=='A')document.body.classList.remove('open')"><a href="#top">Home</a><a href="#solutions">Solutions</a><a href="#how">How it works</a><a href="#evidence">Evidence</a><a href="#about">About us</a><a href="#lab">From the lab</a><a href="#find">Contact</a></nav>
+<nav class="menu" onclick="if(event.target.tagName=='A')document.body.classList.remove('open')"><a href="#top">Home</a><a href="#solutions">Solutions</a><a href="#how">How it works</a><a href="#indices">Indices</a><a href="#evidence">Evidence</a><a href="#about">About us</a><a href="#lab">From the lab</a><a href="#find">Contact</a></nav>
 <section class="hero2" id="top">
   <img src="or.jpg" alt="Cardiologists in the cath lab">
   <div class="h2content">
@@ -234,13 +257,23 @@ article:hover .hwi>img{transform:scale(1.05)}
       <div class="bar bad"><span>IMR</span><i><u style="width:64%"></u><s style="left:50%"></s></i><b>32</b></div></div></div>
       <h3>Get the diagnosis</h3><p>Epicardial and microvascular disease told apart against guideline cut-offs, so treatment can start the same day.</p></article>
   </div></div></section>
-<section class="wrap how"><div class="ixs">
-    <div class="ix"><b>FFR</b><h4>Fractional flow reserve</h4><p>Is the narrowing in the large artery limiting flow?</p></div>
-    <div class="ix"><b>CFR</b><h4>Coronary flow reserve</h4><p>How much can flow increase when the heart needs it?</p></div>
-    <div class="ix"><b>IMR</b><h4>Microvascular resistance</h4><p>Are the smallest vessels putting up too much resistance?</p></div>
-    <div class="ix"><b>MRR</b><h4>Resistance reserve</h4><p>Absolute, operator-independent measure of microvascular function.</p></div>
-  </div>
-</section>
+<section class="ixw" id="indices"><div class="wrap">
+  <p class="eye" style="text-align:left">The indices</p>
+  <h2 class="hwh" style="text-align:left;margin-bottom:48px">Four answers,<br>one wire</h2>
+  <div class="ixg">
+    <div class="ixl" role="tablist">
+      <button class="on" data-i="0"><span>01</span><b>FFR</b><em>Fractional flow reserve</em><p>Is the narrowing in the large artery limiting flow?</p></button>
+      <button data-i="1"><span>02</span><b>CFR</b><em>Coronary flow reserve</em><p>How much can flow increase when the heart needs it?</p></button>
+      <button data-i="2"><span>03</span><b>IMR</b><em>Index of microvascular resistance</em><p>Are the smallest vessels putting up too much resistance?</p></button>
+      <button data-i="3"><span>04</span><b>MRR</b><em>Microvascular resistance reserve</em><p>Absolute, operator-independent measure of microvascular function.</p></button>
+    </div>
+    <div class="ixv"><img id="ixi" src="angio.jpg" alt="">
+      <div class="glass ixp"><div class="row"><span class="tag" id="ixt">Epicardial</span><span class="tag">Cut-off</span></div>
+        <div><b id="ixa">FFR</b><small id="ixn">Fractional flow reserve</small></div>
+        <div class="scale"><i><u id="ixz"></u><s id="ixc"></s></i><div class="lbl"><span id="ix0"></span><span id="ixk"></span><span id="ix1"></span></div></div>
+        <p id="ixd"></p></div>
+    </div>
+  </div></div></section>
 
 <section class="wrap ev" id="evidence">
   <h2>Evidence</h2>
@@ -288,5 +321,15 @@ const up=()=>{p.disabled=t.scrollLeft<5;n.disabled=t.scrollLeft+t.clientWidth>t.
 function go(q){q=q.toLowerCase();const m={flow:'#solutions',mrr:'#lab',esc:'#lab',contact:'#find',abbott:'#find',about:'#about'};location.hash=Object.keys(m).find(k=>q.includes(k))?m[Object.keys(m).find(k=>q.includes(k))]:'#solutions'}
 addEventListener('keydown',e=>{if(e.key=='Escape')document.body.classList.remove('open')})
 const dv=document.querySelector('.dots');if(dv){let h='';const H=[3,2,4,3,5,2,4,3,5,4];H.forEach((n,i)=>{for(let j=0;j<n;j++)h+=`<circle cx="${5+i*10}" cy="${27-j*6}" r="1.8" fill="#7CFFA0"/>`});dv.innerHTML=h}
+const IX=[
+{t:'Epicardial',z:'width:100%;background:linear-gradient(90deg,#ffb37a 0 80%,#7CFFA0 80%)',c:80,a:'0.50',k:'≤ 0.80 ischemic',b:'1.00',d:'Compares pressure beyond the narrowing with pressure in the aorta during maximal flow.'},
+{t:'Whole circulation',z:'width:100%;background:linear-gradient(90deg,#ffb37a 0 40%,#7CFFA0 40%)',c:40,a:'1.0',k:'< 2.0 reduced',b:'5.0',d:'The ratio between maximal and resting flow, covering both large arteries and small vessels.'},
+{t:'Microvascular',z:'width:100%;background:linear-gradient(90deg,#7CFFA0 0 50%,#ffb37a 50%)',c:50,a:'0',k:'≥ 25 elevated',b:'50',d:'Distal pressure times transit time at maximal flow, specific to the microcirculation.'},
+{t:'Microvascular',z:'width:100%;background:linear-gradient(90deg,#ffb37a 0 40%,#7CFFA0 40%)',c:40,a:'0',k:'< 2.1 reduced',b:'5',d:'From continuous thermodilution: absolute flow and resistance, independent of the operator.'}];
+const $=id=>document.getElementById(id);
+function ix(i){document.querySelectorAll('.ixl button').forEach((x,j)=>x.classList.toggle('on',i==j));const o=IX[i],btn=document.querySelectorAll('.ixl button')[i];
+$('ixt').textContent=o.t;$('ixa').textContent=btn.querySelector('b').textContent;$('ixn').textContent=btn.querySelector('em').textContent;
+$('ixz').style.cssText=o.z;$('ixc').style.left=o.c+'%';$('ix0').textContent=o.a;$('ixk').textContent=o.k;$('ix1').textContent=o.b;$('ixd').textContent=o.d;$('ixi').src=['angio.jpg','or.jpg','micro.jpg','lab.jpg'][i]}
+document.querySelectorAll('.ixl button').forEach((x,i)=>{x.onclick=()=>ix(i);x.onmouseenter=()=>ix(i)});ix(0);
 </script>
 </body></html>
