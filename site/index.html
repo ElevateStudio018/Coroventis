@@ -121,17 +121,17 @@ body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}b
 .badges{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.badges span{border:1.5px solid var(--navy);color:var(--navy);border-radius:99px;padding:10px 20px;font-weight:600;font-size:14px}
 @media(max-width:860px){.num .hd,.stats,.steps,.ixs,.evg{grid-template-columns:1fr}.num{padding:64px 0}}
 
-.hero2{position:relative;min-height:100svh;color:#fff;display:flex;flex-direction:column;padding:140px clamp(20px,5vw,72px) 80px;border-radius:0 0 32px 32px;overflow:hidden;font-family:inherit}
+.hero2{position:relative;min-height:100svh;color:#fff;display:flex;flex-direction:column;padding:140px clamp(20px,5vw,72px) 80px;overflow:hidden;font-family:inherit}
 .hero2>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,25,50,.35),rgba(8,25,50,.15) 40%,rgba(8,25,50,.72))}
+.hero2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,30,60,.55),rgba(8,30,60,.1) 65%),linear-gradient(0deg,rgba(8,30,60,.35),transparent 50%)}.hero2>img{filter:brightness(1.12) saturate(1.05)}
 .hero2>*:not(img){position:relative;z-index:2}
 .h2nav{display:flex;justify-content:space-between;align-items:center;gap:16px}.h2nav .logo{color:#fff;font-size:24px}
 .h2links{display:flex;gap:26px;padding:12px 24px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);font-size:14px;font-weight:500}
 .h2links a:hover{opacity:.7}
 .hbtn{display:inline-block;border-radius:99px;padding:13px 22px;font-weight:500;font-size:15px;transition:transform .2s}.hbtn:hover{transform:translateY(-2px)}
-.hdark{background:#fff;color:#0b1b30}.hlight{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.hdark{background:#0b3a75;color:#fff;padding:18px 34px;font-weight:600;font-size:17px}.hlight{padding:18px 30px!important;font-size:17px}.hlight{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
 .h2content{margin-top:auto;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
-.h2content h1{font-weight:500;font-size:clamp(38px,4.8vw,72px);line-height:1.06;letter-spacing:-.025em}
+.h2content h1{font-weight:600;font-size:clamp(44px,6vw,96px);line-height:1;letter-spacing:-.03em}
 .h2ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.h2content p{font-size:17px;line-height:1.6;opacity:.92}
 header{transition:opacity .3s}body.open header{opacity:1;pointer-events:auto}
 @media(max-width:860px){.h2links{display:none}.h2content{grid-template-columns:1fr;gap:20px}}
@@ -197,13 +197,26 @@ article:hover .hwi>img{transform:scale(1.05)}
 .scale .lbl{display:flex;justify-content:space-between;font-size:12px;opacity:.8;margin-top:10px}
 .ixp p{font-size:15px;line-height:1.55;opacity:.9}
 @media(max-width:860px){.ixg{grid-template-columns:1fr}.ixv{min-height:440px}}
+.hshapes{position:absolute!important;inset:0;z-index:2;pointer-events:none}
+.hshapes svg{position:absolute;opacity:0;animation:pop .9s cubic-bezier(.3,1.4,.5,1) forwards}
+.hcurve{position:absolute!important;left:0;right:0;bottom:-1px;width:100%;height:30vh;z-index:2}
+.h2content{z-index:3!important;padding-bottom:4vh;grid-template-columns:1.6fr 1fr!important}.h2content>div{max-width:none}
+.h2content p{max-width:30ch;font-size:18px;margin-bottom:22vh}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.6) rotate(-15deg)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.hshapes svg{animation:none;opacity:1}}
 </style></head><body>
 <header id="hd"><a class="logo" href="#top"><span class="wm">Coro<svg class="vm" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 0 40 28H32L20 11 8 28H0z" fill="#1c75bc"/><path d="M0 28h13l7 15 7-15h13L20 64z" fill="currentColor"/></svg>entis</span></a>
-<div class="tools"><form class="search" onsubmit="event.preventDefault();go(this.q.value)"><input name="q" placeholder="Search" aria-label="Search" style="border:0;outline:0;font:inherit;color:inherit;width:130px;background:none"><button style="border:0;background:none;cursor:pointer;padding:0"><span>⌕</span></button></form><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')"><b></b></button></div></header>
+<div class="tools"><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')"><b></b></button></div></header>
 
 <nav class="menu" onclick="if(event.target.tagName=='A')document.body.classList.remove('open')"><a href="#top">Home</a><a href="#solutions">Solutions</a><a href="#how">How it works</a><a href="#indices">Indices</a><a href="#evidence">Evidence</a><a href="#about">About us</a><a href="#lab">From the lab</a><a href="#find">Contact</a></nav>
 <section class="hero2" id="top">
   <img src="or.jpg" alt="Cardiologists in the cath lab">
+  <div class="hshapes" aria-hidden="true">
+    <svg style="right:12%;bottom:15%;width:6vw;animation-delay:.4s" viewBox="0 0 100 100"><path d="M50 0a50 50 0 0 0 0 100z" fill="#9dd4fb"/><path d="M50 0a50 50 0 0 1 0 100z" fill="#1c75bc"/></svg>
+    <svg style="right:3%;bottom:26%;width:5vw;animation-delay:.55s" viewBox="0 0 100 100"><path d="M0 0h100L50 100z" fill="#fff"/></svg>
+    <svg style="right:22%;bottom:13%;width:3.5vw;animation-delay:.7s" viewBox="0 0 100 100"><path d="M50 0 100 50 50 100 0 50z" fill="#1c75bc"/></svg>
+  </div>
+  <svg class="hcurve" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M1440 40C1290 260 880 330 0 400H1440z" fill="#fff"/></svg>
   <div class="h2content">
     <div><h1>See the whole coronary circulation</h1>
       <div class="h2ctas"><a class="hbtn hdark" href="#how">How it works</a><a class="hbtn hlight" href="#evidence">Read the evidence</a></div></div>
