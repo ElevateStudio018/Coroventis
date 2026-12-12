@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coroventis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0b3a75;--blue:#1c75bc;--ink:#14213d;--grey:#6b7280;--bg:#f5f7fa;--teal:#3fd6c9;--red:#d0104c;--orange:#f39200;--pink:#ee8ab8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -120,15 +120,36 @@ body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}b
 .evl i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal}
 .badges{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.badges span{border:1.5px solid var(--navy);color:var(--navy);border-radius:99px;padding:10px 20px;font-weight:600;font-size:14px}
 @media(max-width:860px){.num .hd,.stats,.steps,.ixs,.evg{grid-template-columns:1fr}.num{padding:64px 0}}
+
+.hero2{position:relative;min-height:100svh;color:#fff;display:flex;flex-direction:column;padding:28px clamp(20px,5vw,72px) 80px;border-radius:0 0 32px 32px;overflow:hidden;font-family:Inter,Poppins,sans-serif}
+.hero2>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,25,50,.35),rgba(8,25,50,.15) 40%,rgba(8,25,50,.72))}
+.hero2>*:not(img){position:relative;z-index:2}
+.h2nav{display:flex;justify-content:space-between;align-items:center;gap:16px}.h2nav .logo{color:#fff;font-size:24px}
+.h2links{display:flex;gap:26px;padding:12px 24px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);font-size:14px;font-weight:500}
+.h2links a:hover{opacity:.7}
+.hbtn{display:inline-block;border-radius:99px;padding:13px 22px;font-weight:500;font-size:15px;transition:transform .2s}.hbtn:hover{transform:translateY(-2px)}
+.hdark{background:#fff;color:#0b1b30}.hlight{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.h2content{margin-top:auto;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
+.h2content h1{font-weight:500;font-size:clamp(38px,4.8vw,72px);line-height:1.06;letter-spacing:-.025em}
+.h2ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.h2content p{font-size:17px;line-height:1.6;opacity:.92}
+header:not(.solid){opacity:0;pointer-events:none}header{transition:opacity .3s}body.open header{opacity:1;pointer-events:auto}
+@media(max-width:860px){.h2links{display:none}.h2content{grid-template-columns:1fr;gap:20px}}
 </style></head><body>
 <header id="hd"><a class="logo" href="#top">coro<i></i>entis</a>
 <div class="tools"><form class="search" onsubmit="event.preventDefault();go(this.q.value)"><input name="q" placeholder="Search" aria-label="Search" style="border:0;outline:0;font:inherit;color:inherit;width:130px;background:none"><button style="border:0;background:none;cursor:pointer;padding:0"><span>⌕</span></button></form><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')"><b></b></button></div></header>
 
 <nav class="menu" onclick="if(event.target.tagName=='A')document.body.classList.remove('open')"><a href="#top">Home</a><a href="#solutions">Solutions</a><a href="#how">How it works</a><a href="#evidence">Evidence</a><a href="#about">About us</a><a href="#lab">From the lab</a><a href="#find">Contact</a></nav>
-<section class="hero" id="top">
-  <img src="or.jpg" alt="Interventional cardiologists performing a procedure">
-  <div class="txt"><h1>See the whole heart</h1><a class="pill" href="#solutions">Our solutions</a></div>
-    <svg class="curve" viewBox="0 0 1440 400" preserveAspectRatio="none" style="height:36vh"><path d="M1440 0C1300 230 900 300 0 400H1440z" fill="#fff"/></svg>
+<section class="hero2" id="top">
+  <img src="or.jpg" alt="Cardiologists in the cath lab">
+  <div class="h2nav"><a class="logo" href="#top">coro<i></i>entis</a>
+    <div class="h2links"><a href="#about">Who we are</a><a href="#how">Technology</a><a href="#evidence">Evidence</a><a href="#lab">Insights</a><a href="#find">Contact</a></div>
+    <a class="hbtn hdark" href="#find">Talk to our team</a></div>
+  <div class="h2content">
+    <div><h1>See the whole coronary circulation</h1>
+      <div class="h2ctas"><a class="hbtn hdark" href="#how">How it works</a><a class="hbtn hlight" href="#evidence">Read the evidence</a></div></div>
+    <p>Angiography shows the large arteries. Coroventis measures absolute coronary flow and microvascular resistance in the cath lab, so patients with angina get a diagnosis instead of a guess.</p>
+  </div>
 </section>
 
 <section class="wrap intro" id="about">
