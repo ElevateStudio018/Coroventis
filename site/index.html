@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coroventis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@300;400;500;600;700&family=Fraunces:wght@300;400;500;600;700&family=Playfair+Display:wght@300;400;500;600;700&family=DM+Serif+Display:wght@400&family=Instrument+Serif:wght@400&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Unbounded:wght@300;400;500;600;700&family=Bricolage+Grotesque:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Archivo:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Bebas+Neue:wght@400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Jost:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&family=Outfit:wght@300;400;500;600;700&family=Urbanist:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600;700&family=Figtree:wght@300;400;500;600;700&family=Red+Hat+Display:wght@300;400;500;600;700&family=Kumbh+Sans:wght@300;400;500;600;700&family=League+Spartan:wght@300;400;500;600;700&family=Quicksand:wght@300;400;500;600;700&family=Nunito+Sans:wght@300;400;500;600;700&family=Albert+Sans:wght@300;400;500;600;700&family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Readex+Pro:wght@300;400;500;600;700&family=Gabarito:wght@300;400;500;600;700&family=Onest:wght@300;400;500;600;700&family=Questrial:wght@400&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0b3a75;--blue:#1c75bc;--ink:#14213d;--grey:#6b7280;--bg:#f5f7fa;--teal:#3fd6c9;--red:#d0104c;--orange:#f39200;--pink:#ee8ab8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -136,8 +136,36 @@ body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}b
 header{transition:opacity .3s}body.open header{opacity:1;pointer-events:auto}
 @media(max-width:860px){.h2links{display:none}.h2content{grid-template-columns:1fr;gap:20px}}
 .fp{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;background:#0b1b30;color:#fff;border-radius:99px;padding:6px;font:500 13px/1 Inter,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)}.fp span{min-width:190px;text-align:center}.fp button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#0b1b30;cursor:pointer}
+.wm{font-family:Jost,sans-serif;font-weight:500;letter-spacing:.005em;display:inline-flex;align-items:baseline}
+.wm .vm{height:.98em;width:auto;margin:0 .02em;transform:translateY(.17em);overflow:visible}
+.hw{background:#f5f5f4;padding:120px 0;font-family:inherit}
+.eye{text-align:center;color:#1c75bc;font-weight:600;font-size:14px;letter-spacing:.08em;text-transform:uppercase}
+.hwh{text-align:center;color:#111;font-weight:500;font-size:clamp(34px,4.4vw,62px);line-height:1.08;letter-spacing:-.03em;margin:14px 0 64px}
+.hwg{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.hwi{position:relative;aspect-ratio:49/52;border-radius:20px;overflow:hidden;background:#0b5fa5}
+.hwi>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.6) brightness(.9);transition:transform .8s}
+.hwi::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(18,110,190,.55),rgba(30,130,210,.35));mix-blend-mode:multiply;z-index:1}
+article:hover .hwi>img{transform:scale(1.05)}
+.hwi>*:not(img){position:relative;z-index:2}
+.hw h3{font-weight:500;font-size:24px;letter-spacing:-.01em;color:#111;margin:22px 0 10px}.hw article>p{color:#555;font-size:16px;line-height:1.6;max-width:36ch}
+.flow{position:absolute!important;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 10%}
+.nodes{display:flex;justify-content:space-between;width:100%}
+.nodes span,.chip,.glass{background:rgba(20,70,120,.55);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);color:#fff}
+.nodes span{width:21%;aspect-ratio:1;border-radius:14px;display:grid;place-items:center;font-weight:600;font-size:14px}
+.flow>svg{width:100%;height:60px}
+.chip{display:flex;gap:10px;align-items:center;padding:14px 22px;border-radius:12px;font-size:16px;font-weight:500}
+.glass{position:absolute!important;left:8%;right:8%;bottom:9%;border-radius:16px;padding:20px}
+.mcard .row{display:flex;justify-content:space-between;align-items:flex-start}.mcard .end{align-items:flex-end;margin-top:34px}
+.mcard strong{font-weight:500;font-size:16px}.mcard small{display:block;font-size:12px;opacity:.75;margin-top:4px}.mcard em{color:#7CFFA0;font-style:normal}
+.mcard b{font-weight:400;font-size:38px;letter-spacing:-.02em}
+.tag{display:inline-block;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.15);border-radius:8px;padding:6px 10px;font-size:12px}
+.dots{width:110px;height:32px}
+.pat{bottom:auto!important;top:28%}.pat p{font-size:17px;font-weight:500;margin:16px 0 12px}
+.pat ul{list-style:none;display:grid;gap:8px;font-size:14px;opacity:.9}.pat li::before{content:"✓";display:inline-grid;place-items:center;width:18px;height:18px;border-radius:50%;background:#fff;color:#0b3a75;font-size:11px;margin-right:10px}
+.how{padding-top:0!important}
+@media(max-width:860px){.hwg{grid-template-columns:1fr}}
 </style></head><body>
-<header id="hd"><a class="logo" href="#top">coro<i></i>entis</a>
+<header id="hd"><a class="logo" href="#top"><span class="wm">Coro<svg class="vm" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 0 40 28H32L20 11 8 28H0z" fill="#1c75bc"/><path d="M0 28h13l7 15 7-15h13L20 64z" fill="currentColor"/></svg>entis</span></a>
 <div class="tools"><form class="search" onsubmit="event.preventDefault();go(this.q.value)"><input name="q" placeholder="Search" aria-label="Search" style="border:0;outline:0;font:inherit;color:inherit;width:130px;background:none"><button style="border:0;background:none;cursor:pointer;padding:0"><span>⌕</span></button></form><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')"><b></b></button></div></header>
 
 <nav class="menu" onclick="if(event.target.tagName=='A')document.body.classList.remove('open')"><a href="#top">Home</a><a href="#solutions">Solutions</a><a href="#how">How it works</a><a href="#evidence">Evidence</a><a href="#about">About us</a><a href="#lab">From the lab</a><a href="#find">Contact</a></nav>
@@ -175,15 +203,24 @@ header{transition:opacity .3s}body.open header{opacity:1;pointer-events:auto}
   </div>
 </section>
 
-<section class="wrap how" id="how">
-  <h2>How it works</h2>
-  <div class="steps">
-    <div class="step"><span>1</span><h4>Place the wire</h4><p>A pressure-temperature guidewire is positioned in the coronary artery.</p></div>
-    <div class="step"><span>2</span><h4>Infuse saline</h4><p>Room-temperature saline flows through the RayFlow catheter at a steady rate.</p></div>
-    <div class="step"><span>3</span><h4>Measure</h4><p>Continuous thermodilution gives absolute flow and resistance, no adenosine needed.</p></div>
-    <div class="step"><span>4</span><h4>Decide</h4><p>Epicardial and microvascular disease are told apart in one procedure.</p></div>
-  </div>
-  <div class="ixs">
+<section class="hw" id="how"><div class="wrap">
+  <p class="eye">How it works</p>
+  <h2 class="hwh">From angiogram to answer,<br>in three steps</h2>
+  <div class="hwg">
+    <article><div class="hwi"><img src="angio.jpg" alt="">
+      <div class="flow"><div class="nodes"><span>FFR</span><span>CFR</span><span>IMR</span><span>MRR</span></div>
+      <svg viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M37 0V25H150V60M112 0V25M188 0V25M263 0V25H150" fill="none" stroke="rgba(255,255,255,.7)" stroke-dasharray="4 4"/></svg>
+      <div class="chip"><svg viewBox="0 0 40 64" width="14"><path d="M20 0 40 28H32L20 11 8 28H0z" fill="#9dd4fb"/><path d="M0 28h13l7 15 7-15h13L20 64z" fill="#fff"/></svg>Connecting RayFlow…</div></div></div>
+      <h3>Place the wire</h3><p>A pressure-temperature guidewire and the RayFlow catheter go in during the same angiography.</p></article>
+    <article><div class="hwi"><img src="or.jpg" alt="">
+      <div class="glass mcard"><div class="row"><div><strong>Coronary flow</strong><small><em>Steady</em> continuous thermodilution</small></div><span class="tag">LAD ⌄</span></div>
+      <div class="row end"><div><b>182</b><small>ml/min absolute flow</small></div><svg class="dots" viewBox="0 0 100 30"></svg></div></div></div>
+      <h3>Measure in one view</h3><p>Saline infusion gives absolute flow and resistance, live on one screen. No adenosine, no guesswork.</p></article>
+    <article><div class="hwi"><img src="micro.jpg" alt="">
+      <div class="glass pat"><span class="tag">✦ Pattern detected</span><p>Microvascular resistance elevated</p><ul><li>MRR 1.9, below normal</li><li>FFR 0.88, no epicardial stenosis</li></ul></div></div>
+      <h3>Find the cause</h3><p>Epicardial and microvascular disease told apart, so the right treatment starts the same day.</p></article>
+  </div></div></section>
+<section class="wrap how"><div class="ixs">
     <div class="ix"><b>FFR</b><h4>Fractional flow reserve</h4><p>Is the narrowing in the large artery limiting flow?</p></div>
     <div class="ix"><b>CFR</b><h4>Coronary flow reserve</h4><p>How much can flow increase when the heart needs it?</p></div>
     <div class="ix"><b>IMR</b><h4>Microvascular resistance</h4><p>Are the smallest vessels putting up too much resistance?</p></div>
@@ -222,7 +259,7 @@ header{transition:opacity .3s}body.open header{opacity:1;pointer-events:auto}
 </section>
 
 <footer><div class="wrap"><div class="cols">
-  <div><a class="logo" href="#">coro<i></i>entis</a><p style="opacity:.7;font-size:14px;margin-top:16px;line-height:1.6">Coroventis Research AB<br>Ulls väg 29 A, Uppsala, Sweden</p></div>
+  <div><a class="logo" href="#"><span class="wm">Coro<svg class="vm" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 0 40 28H32L20 11 8 28H0z" fill="#1c75bc"/><path d="M0 28h13l7 15 7-15h13L20 64z" fill="currentColor"/></svg>entis</span></a><p style="opacity:.7;font-size:14px;margin-top:16px;line-height:1.6">Coroventis Research AB<br>Ulls väg 29 A, Uppsala, Sweden</p></div>
   <div><h6>Solutions</h6><a href="#solutions">CoroFlow</a><a href="#solutions">Indices</a><a href="#solutions">Training</a></div>
   <div><h6>Company</h6><a href="#about">About us</a><a href="#lab">Evidence</a><a href="#find">Contact</a></div>
   <div><h6>Follow us</h6><a href="https://www.linkedin.com/company/coroventis" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a></div>
@@ -236,10 +273,11 @@ p.onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});n.onclick=()=>t.scrol
 const up=()=>{p.disabled=t.scrollLeft<5;n.disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-5};t.addEventListener('scroll',up);up();
 function go(q){q=q.toLowerCase();const m={flow:'#solutions',mrr:'#lab',esc:'#lab',contact:'#find',abbott:'#find',about:'#about'};location.hash=Object.keys(m).find(k=>q.includes(k))?m[Object.keys(m).find(k=>q.includes(k))]:'#solutions'}
 addEventListener('keydown',e=>{if(e.key=='Escape')document.body.classList.remove('open')})
+const dv=document.querySelector('.dots');if(dv){let h='';const H=[3,2,4,3,5,2,4,3,5,4];H.forEach((n,i)=>{for(let j=0;j<n;j++)h+=`<circle cx="${5+i*10}" cy="${27-j*6}" r="1.8" fill="#7CFFA0"/>`});dv.innerHTML=h}
 </script>
 <div class="fp" aria-label="Font picker"><button onclick="setF(fi-1)" aria-label="Previous font">←</button><span id="fn"></span><button onclick="setF(fi+1)" aria-label="Next font">→</button></div>
 <script>
-const FONTS=['Poppins', 'Inter', 'Space Grotesk', 'Syne', 'Fraunces', 'Playfair Display', 'DM Serif Display', 'Instrument Serif', 'IBM Plex Sans', 'IBM Plex Mono', 'Unbounded', 'Bricolage Grotesque', 'Sora', 'Manrope', 'Cormorant Garamond', 'Archivo', 'Lexend', 'Libre Baskerville', 'Bebas Neue', 'Nunito'];let fi=0;
+const FONTS=['Poppins', 'Jost', 'Montserrat', 'Outfit', 'Urbanist', 'Plus Jakarta Sans', 'Sora', 'Lexend', 'Figtree', 'Red Hat Display', 'Kumbh Sans', 'League Spartan', 'Quicksand', 'Nunito Sans', 'Albert Sans', 'Be Vietnam Pro', 'Readex Pro', 'Gabarito', 'Onest', 'Questrial'];let fi=0;
 function setF(i){fi=(i+FONTS.length)%FONTS.length;document.documentElement.style.setProperty('--font',"'"+FONTS[fi]+"'");document.getElementById('fn').textContent=(fi+1)+'/20  '+FONTS[fi];history.replaceState(null,'','?font='+fi+location.hash)}
 setF(+(new URLSearchParams(location.search).get('font')||0));
 addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')setF(fi+1);if(e.key=='ArrowLeft')setF(fi-1)});
