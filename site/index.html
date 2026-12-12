@@ -33,7 +33,7 @@ header:not(.solid) .logo{color:#fff}header.solid{background:rgba(255,255,255,.95
 @keyframes pop{from{opacity:0;transform:translateY(40px) scale(.6) rotate(-20deg)}to{opacity:1;transform:none}}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* intro */
-.intro{text-align:center;padding:110px 0 70px;font-weight:300;font-size:clamp(18px,1.6vw,24px);line-height:1.6;color:#4b5563}
+.intro{text-align:center;padding-top:110px;padding-bottom:70px;font-weight:300;font-size:clamp(18px,1.6vw,24px);line-height:1.6;color:#4b5563}
 .intro strong{font-weight:600;color:var(--navy)}
 .values{margin-top:34px;color:var(--navy);font-weight:500;line-height:1.7}
 /* carousel */
@@ -43,8 +43,8 @@ h2{font-weight:600;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.02em;color:
 .track::-webkit-scrollbar{display:none}
 .card{flex:0 0 auto;scroll-snap-align:start;position:relative;width:clamp(270px,24vw,370px);aspect-ratio:37/60;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:30px;color:#fff;transition:transform .35s}
 .card:hover{transform:scale(1.02)}
-.card{isolation:isolate}.card img{z-index:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
-.card::before{content:"";position:absolute;inset:0;background:var(--blue);mix-blend-mode:multiply;opacity:.9;z-index:1}.card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.25),transparent 45%)}
+.card{isolation:isolate}.card img{z-index:0;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+.card::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(5,20,45,.7),rgba(5,20,45,.1) 55%,rgba(5,20,45,.35))}
 .card>*{position:relative;z-index:2}
 .card small{font-weight:500;font-size:15px}
 .card p{font-weight:600;font-size:clamp(22px,2vw,30px);line-height:1.15;margin-top:12px}
@@ -54,7 +54,7 @@ h2{font-weight:600;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.02em;color:
 .ctrl button{width:46px;height:46px;border-radius:50%;border:0;background:var(--navy);color:#fff;font-size:18px;cursor:pointer}
 .ctrl button:disabled{opacity:.3}
 /* find */
-.find{position:relative;margin-top:110px;height:560px;background:#e9edf2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg stroke='%23fff' stroke-width='6' fill='none'%3E%3Cpath d='M0 60 L240 90 M0 180 L240 150 M70 0 L50 240 M190 0 L170 240'/%3E%3C/g%3E%3Cg stroke='%23d5dbe3' stroke-width='2' fill='none'%3E%3Cpath d='M0 20 L240 40 M120 0 L130 240 M0 120 L240 110 M0 220 L240 200'/%3E%3C/g%3E%3C/svg%3E");overflow:hidden}
+.find{position:relative;height:560px;background:#e9edf2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cg stroke='%23fff' stroke-width='6' fill='none'%3E%3Cpath d='M0 60 L240 90 M0 180 L240 150 M70 0 L50 240 M190 0 L170 240'/%3E%3C/g%3E%3Cg stroke='%23d5dbe3' stroke-width='2' fill='none'%3E%3Cpath d='M0 20 L240 40 M120 0 L130 240 M0 120 L240 110 M0 220 L240 200'/%3E%3C/g%3E%3C/svg%3E");overflow:hidden}
 .pin{position:absolute;width:30px;height:38px;background:var(--navy);border-radius:50% 50% 50% 0;transform:rotate(-45deg)}
 .pin::after{content:"";position:absolute;inset:9px;background:#fff;border-radius:50%}
 .find .dome{position:absolute;left:50%;bottom:-260px;transform:translateX(-50%);width:760px;height:500px;background:#fff;border-radius:50%;text-align:center;padding-top:70px}
@@ -62,7 +62,7 @@ h2{font-weight:600;font-size:clamp(30px,3.4vw,48px);letter-spacing:-.02em;color:
 .zip{margin:22px auto 0;display:flex;align-items:center;justify-content:space-between;width:340px;border:1px solid #dde3ea;border-radius:99px;padding:8px 8px 8px 28px;font-weight:500;color:#6b7280}
 .zip span{width:36px;height:36px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center}
 /* mission */
-.mission{padding:120px 0;text-align:center}
+.mission{padding-top:120px;padding-bottom:120px;text-align:center}
 .mission h3{font-weight:600;font-size:clamp(22px,2.2vw,30px);color:var(--navy);line-height:1.3}
 .icons{display:flex;justify-content:center;gap:10px;margin:28px 0 80px}
 .icons i{width:22px;height:22px;display:block}
@@ -92,11 +92,39 @@ html{scroll-behavior:smooth}section{scroll-margin-top:90px}
 body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}body.open header .logo{color:var(--navy)}
 .search button span{width:32px;height:32px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff}
 .zip button span{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;background:var(--navy);color:#fff}
+
+.num{background:var(--navy);color:#fff;border-radius:40px;margin:0 clamp(12px,2vw,24px);padding:100px 0}
+.num h2{color:#fff}.num .hd{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:48px}
+.num .hd p{color:#c9d6e6;font-size:18px;line-height:1.6;font-weight:300}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat{position:relative;overflow:hidden;isolation:isolate;border-radius:24px;background:#0f4a8f;min-height:300px;padding:28px;display:flex;flex-direction:column;transition:transform .4s}
+.stat:hover{transform:translateY(-6px)}
+.stat small{font-weight:500;font-size:15px;max-width:12ch;z-index:2}
+.stat b{margin-top:auto;font-weight:600;font-size:clamp(48px,5vw,76px);letter-spacing:-.03em;z-index:2}
+.stat .sh{position:absolute;inset:0 -30% 0 52%;transform:skewX(-10.5deg);transform-origin:bottom left;overflow:hidden;z-index:1;transition:inset .6s}
+.stat:hover .sh{inset:0 -30% 0 40%}
+.stat .sh img{width:140%;height:100%;object-fit:cover;transform:skewX(10.5deg);margin-left:-20%}
+.stat .sh.c{background:var(--blue)}
+.how{padding-top:120px;padding-bottom:120px}.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:44px}
+.step{background:var(--bg);border-radius:24px;padding:32px}
+.step span{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--navy);color:#fff;font-weight:600}
+.step h4,.ix h4{font-weight:600;color:var(--navy);font-size:20px;margin:22px 0 8px}.step p,.ix p{color:var(--grey);font-size:15px;line-height:1.6}
+.ixs{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px}
+.ix{border:1px solid #e2e8f0;border-radius:24px;padding:32px;transition:border-color .3s,transform .3s}.ix:hover{border-color:var(--blue);transform:translateY(-4px)}
+.ix b{font-size:40px;font-weight:600;color:var(--blue);letter-spacing:-.02em}.ix h4{margin-top:6px}
+.ev{padding-bottom:120px}.evg{display:grid;grid-template-columns:1.2fr 1fr;gap:24px;margin-top:44px}
+.evq{background:var(--blue);color:#fff;border-radius:32px;padding:48px;display:flex;flex-direction:column;justify-content:space-between;min-height:380px}
+.evq small{font-weight:500;opacity:.8}.evq p{font-weight:600;font-size:clamp(24px,2.4vw,34px);line-height:1.25}
+.evl{display:flex;flex-direction:column}.evl a{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0;border-bottom:1px solid #e2e8f0;transition:padding .3s}
+.evl a:hover{padding-left:10px}.evl strong{display:block;color:var(--navy);font-weight:600;font-size:18px}.evl em{font-style:normal;color:var(--grey);font-size:14px}
+.evl i{flex:none;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;display:grid;place-items:center;font-style:normal}
+.badges{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.badges span{border:1.5px solid var(--navy);color:var(--navy);border-radius:99px;padding:10px 20px;font-weight:600;font-size:14px}
+@media(max-width:860px){.num .hd,.stats,.steps,.ixs,.evg{grid-template-columns:1fr}.num{padding:64px 0}}
 </style></head><body>
 <header id="hd"><a class="logo" href="#top">coro<i></i>entis</a>
 <div class="tools"><form class="search" onsubmit="event.preventDefault();go(this.q.value)"><input name="q" placeholder="Search" aria-label="Search" style="border:0;outline:0;font:inherit;color:inherit;width:130px;background:none"><button style="border:0;background:none;cursor:pointer;padding:0"><span>⌕</span></button></form><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')"><b></b></button></div></header>
 
-<nav class="menu" onclick="if(event.target.tagName=='A')document.body.classList.remove('open')"><a href="#top">Home</a><a href="#solutions">Solutions</a><a href="#about">About us</a><a href="#lab">From the lab</a><a href="#find">Contact</a></nav>
+<nav class="menu" onclick="if(event.target.tagName=='A')document.body.classList.remove('open')"><a href="#top">Home</a><a href="#solutions">Solutions</a><a href="#how">How it works</a><a href="#evidence">Evidence</a><a href="#about">About us</a><a href="#lab">From the lab</a><a href="#find">Contact</a></nav>
 <section class="hero" id="top">
   <img src="or.jpg" alt="Interventional cardiologists performing a procedure">
   <div class="txt"><h1>See the whole heart</h1><a class="pill" href="#solutions">Our solutions</a></div>
@@ -108,7 +136,15 @@ body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}b
   <p class="values">Precision<br>Simplicity<br>Evidence</p>
 </section>
 
-<section id="solutions">
+<section class="num" id="numbers"><div class="wrap">
+  <div class="hd"><h2>Coronary disease<br>in numbers</h2><p>Angiography shows the large arteries. Most of the coronary circulation stays out of view.</p></div>
+  <div class="stats">
+    <div class="stat"><small>Share that is microcirculation</small><b>95%</b><div class="sh"><img src="micro.jpg" alt=""></div></div>
+    <div class="stat"><small>Angina without obstruction</small><b>30–50%</b><div class="sh c"></div></div>
+    <div class="stat"><small>Angina after successful PCI</small><b>≤30%</b><div class="sh"><img src="angio.jpg" alt=""></div></div>
+  </div></div></section>
+
+<section id="solutions" style="padding-top:110px">
   <div class="wrap cats-head"><h2>Get to know Coroventis</h2>
   <div class="ctrl"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
   <div class="track" id="track">
@@ -117,6 +153,35 @@ body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}b
     <a class="card" href="#about" ><img src="lab.jpg" alt=""><div><small>Technology</small><p>Continuous thermodilution, made simple.</p></div><span class="go">↗</span></a>
     <a class="card" href="#about" ><img src="or.jpg" alt=""><div><small>Cath lab</small><p>Built into the workflow you already have.</p></div><span class="go">↗</span></a>
     <a class="card" href="#about" ><img src="micro.jpg" alt=""><div><small>Evidence</small><p>Backed by ESC 2024 guidelines.</p></div><span class="go">↗</span></a>
+  </div>
+</section>
+
+<section class="wrap how" id="how">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="step"><span>1</span><h4>Place the wire</h4><p>A pressure-temperature guidewire is positioned in the coronary artery.</p></div>
+    <div class="step"><span>2</span><h4>Infuse saline</h4><p>Room-temperature saline flows through the RayFlow catheter at a steady rate.</p></div>
+    <div class="step"><span>3</span><h4>Measure</h4><p>Continuous thermodilution gives absolute flow and resistance, no adenosine needed.</p></div>
+    <div class="step"><span>4</span><h4>Decide</h4><p>Epicardial and microvascular disease are told apart in one procedure.</p></div>
+  </div>
+  <div class="ixs">
+    <div class="ix"><b>FFR</b><h4>Fractional flow reserve</h4><p>Is the narrowing in the large artery limiting flow?</p></div>
+    <div class="ix"><b>CFR</b><h4>Coronary flow reserve</h4><p>How much can flow increase when the heart needs it?</p></div>
+    <div class="ix"><b>IMR</b><h4>Microvascular resistance</h4><p>Are the smallest vessels putting up too much resistance?</p></div>
+    <div class="ix"><b>MRR</b><h4>Resistance reserve</h4><p>Absolute, operator-independent measure of microvascular function.</p></div>
+  </div>
+</section>
+
+<section class="wrap ev" id="evidence">
+  <h2>Evidence</h2>
+  <div class="evg">
+    <div class="evq"><small>ESC guidelines 2024</small><p>Coronary function testing is recommended, class I, for patients with angina and no obstructive disease.</p><div class="badges" style="margin:0"><span style="border-color:#fff;color:#fff">CE marked</span><span style="border-color:#fff;color:#fff">FDA K201881</span><span style="border-color:#fff;color:#fff">FDA K252238</span></div></div>
+    <div class="evl">
+      <a href="https://www.jacc.org/doi/10.1016/j.jacc.2018.09.006" target="_blank" rel="noopener"><span><strong>CorMicA</strong><em>Stratified medicine improves angina outcomes</em></span><i>↗</i></a>
+      <a href="https://academic.oup.com/eurheartj" target="_blank" rel="noopener"><span><strong>Microvascular resistance reserve</strong><em>A new operator-independent index</em></span><i>↗</i></a>
+      <a href="https://www.escardio.org/Guidelines" target="_blank" rel="noopener"><span><strong>ESC 2024 guidelines</strong><em>Chronic coronary syndromes</em></span><i>↗</i></a>
+      <a href="#lab"><span><strong>All publications</strong><em>Peer-reviewed studies and reviews</em></span><i>→</i></a>
+    </div>
   </div>
 </section>
 
