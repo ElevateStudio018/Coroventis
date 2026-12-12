@@ -1,0 +1,67 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coroventis hero</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono:wght@400&family=Roboto+Serif:opsz,wght@8..144,300&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0}
+body{background:var(--color-abyss-300);color:#fff;font-family:var(--font-sans)}
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:1.05fr 1fr;overflow:hidden;isolation:isolate}
+.copy{padding:clamp(1.5rem,4vw,4rem);display:flex;flex-direction:column;gap:2rem;z-index:2}
+.logo{font:500 1.35rem var(--font-sans);letter-spacing:-.02em;color:#fff;text-decoration:none;display:flex;align-items:center}.logo i{width:.6em;height:.6em;margin:0 .12em;background:var(--color-blue-500);transform:rotate(45deg) translateY(.06em)}
+.copy .mid{margin:auto 0;display:flex;flex-direction:column;gap:1.75rem}
+.eyebrow{font:400 .8rem/1 var(--font-mono);letter-spacing:.12em;text-transform:uppercase;color:var(--color-signal-200);display:flex;gap:.6rem;align-items:center}
+.eyebrow i{width:8px;height:8px;background:var(--color-blue-500);transform:rotate(45deg)}
+h1{font:300 clamp(3rem,6.4vw,6.5rem)/.98 var(--font-serif);letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--color-signal-200)}
+.lead{max-width:34rem;font-size:1.15rem;line-height:1.55;color:var(--color-mist-300)}
+.ctas{display:flex;gap:.75rem;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:.75rem;padding:.5rem .5rem .5rem 1.4rem;border-radius:999px;font-weight:500;text-decoration:none;color:var(--color-abyss-300);background:var(--color-signal-200)}
+.btn span{width:2.5rem;height:2.5rem;border-radius:50%;background:var(--color-abyss-300);color:#fff;display:grid;place-items:center}
+.btn.ghost{background:transparent;color:#fff;box-shadow:inset 0 0 0 1px var(--color-abyss-50);padding:.95rem 1.4rem}
+.idx{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--color-abyss-100)}
+.idx div{padding:1rem 0;border-right:1px solid var(--color-abyss-100);padding-left:1rem}
+.idx div:first-child{padding-left:0}.idx div:last-child{border:0}
+.idx b{display:block;font:400 1.1rem var(--font-mono);color:#fff}
+.idx small{font-size:.75rem;color:var(--color-abyss-25)}
+.visual{position:relative}
+.panel{position:absolute;inset:0 0 0 -12%;transform:skewX(calc(var(--skew)*-1));transform-origin:bottom left;overflow:hidden}
+.panel img{position:absolute;inset:0;width:130%;height:100%;object-fit:cover;margin-left:-15%;transform:skewX(var(--skew));filter:grayscale(1) contrast(1.15) brightness(.8)}
+.panel::after{content:"";position:absolute;inset:0;background:var(--color-blue-600);mix-blend-mode:color}
+.panel::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--color-abyss-300) 0%,transparent 35%)}
+.card{position:absolute;right:clamp(1rem,3vw,3rem);bottom:clamp(1rem,3vw,3rem);width:min(24rem,80%);z-index:3;background:rgba(7,26,44,.78);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.08);border-radius:var(--radius-2xl);padding:1.25rem}
+.card header{display:flex;justify-content:space-between;font:400 .72rem var(--font-mono);letter-spacing:.08em;color:var(--color-mist-500);text-transform:uppercase}
+.card header em{font-style:normal;color:var(--color-signal-200)}
+.card svg{width:100%;height:auto;margin:.75rem 0}
+.curve{fill:none;stroke:var(--color-signal-200);stroke-width:2;stroke-dasharray:600;stroke-dashoffset:600;animation:draw 2.6s .5s cubic-bezier(.17,.67,.59,1.05) forwards}
+.curve2{stroke:var(--color-artery-100);animation-delay:1.1s}
+.card .row{display:flex;gap:1.5rem}
+.card .row b{font:300 2rem/1 var(--font-serif)}
+.card .row small{display:block;font-size:.72rem;color:var(--color-mist-500);margin-top:.3rem}
+@keyframes draw{to{stroke-dashoffset:0}}
+.rise{opacity:0;transform:translateY(18px);animation:rise .9s cubic-bezier(.17,.67,.59,1.05) forwards}
+@keyframes rise{to{opacity:1;transform:none}}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.visual{min-height:60vh}.panel{inset:0;transform:none}.panel img{transform:none;margin:0;width:100%}.idx{grid-template-columns:repeat(2,1fr)}.idx div:nth-child(3){padding-left:0}}
+@media(prefers-reduced-motion:reduce){.rise,.curve{animation:none;opacity:1;transform:none;stroke-dashoffset:0}}
+</style></head><body>
+<section class="hero">
+  <div class="copy">
+    <a class="logo rise" href="#">Coro<i></i>entis</a>
+    <div class="mid">
+      <p class="eyebrow rise" style="animation-delay:.1s"><i></i>Coronary microvascular diagnostics</p>
+      <h1 class="rise" style="animation-delay:.2s">Measure what the angiogram <em>can't&nbsp;see.</em></h1>
+      <p class="lead rise" style="animation-delay:.35s">CoroFlow quantifies absolute coronary flow and microvascular resistance in the cath lab, so angina without obstruction gets a diagnosis instead of a guess.</p>
+      <div class="ctas rise" style="animation-delay:.5s"><a class="btn" href="#">See how it works <span>→</span></a><a class="btn ghost" href="#">Clinical evidence</a></div>
+    </div>
+    <div class="idx rise" style="animation-delay:.65s"><div><b>FFR</b><small>Epicardial</small></div><div><b>CFR</b><small>Flow reserve</small></div><div><b>IMR</b><small>Microvascular</small></div><div><b>MRR</b><small>Absolute flow</small></div></div>
+  </div>
+  <div class="visual">
+    <div class="panel"><img src="assets/angio.jpg" alt=""></div>
+    <div class="card rise" style="animation-delay:.8s">
+      <header><span>Continuous thermodilution</span><em>● Live</em></header>
+      <svg viewBox="0 0 300 110"><path d="M0 100 H300" stroke="#1c3a55"/><path class="curve" d="M0 90 C40 90 50 88 70 60 S110 20 140 22 S190 40 300 42"/><path class="curve curve2" d="M0 96 C50 96 70 94 95 78 S140 62 170 64 S230 70 300 70"/></svg>
+      <div class="row"><div><b>2.8</b><small>MRR</small></div><div><b>19</b><small>IMR</small></div><div><b>0.86</b><small>FFR</small></div></div>
+    </div>
+  </div>
+</section>
+</body></html>
