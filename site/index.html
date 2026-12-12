@@ -1,11 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coroventis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@300;400;500;600;700&family=Syne:wght@300;400;500;600;700&family=Fraunces:wght@300;400;500;600;700&family=Playfair+Display:wght@300;400;500;600;700&family=DM+Serif+Display:wght@400&family=Instrument+Serif:wght@400&family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@300;400;500;600;700&family=Unbounded:wght@300;400;500;600;700&family=Bricolage+Grotesque:wght@300;400;500;600;700&family=Sora:wght@300;400;500;600;700&family=Manrope:wght@300;400;500;600;700&family=Cormorant+Garamond:wght@300;400;500;600;700&family=Archivo:wght@300;400;500;600;700&family=Lexend:wght@300;400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Bebas+Neue:wght@400&family=Nunito:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0b3a75;--blue:#1c75bc;--ink:#14213d;--grey:#6b7280;--bg:#f5f7fa;--teal:#3fd6c9;--red:#d0104c;--orange:#f39200;--pink:#ee8ab8}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Poppins,sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
+body{font-family:var(--font,Poppins),sans-serif;color:var(--ink);background:#fff;overflow-x:hidden}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,5vw,72px)}
 /* header */
@@ -121,7 +121,7 @@ body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}b
 .badges{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.badges span{border:1.5px solid var(--navy);color:var(--navy);border-radius:99px;padding:10px 20px;font-weight:600;font-size:14px}
 @media(max-width:860px){.num .hd,.stats,.steps,.ixs,.evg{grid-template-columns:1fr}.num{padding:64px 0}}
 
-.hero2{position:relative;min-height:100svh;color:#fff;display:flex;flex-direction:column;padding:28px clamp(20px,5vw,72px) 80px;border-radius:0 0 32px 32px;overflow:hidden;font-family:Inter,Poppins,sans-serif}
+.hero2{position:relative;min-height:100svh;color:#fff;display:flex;flex-direction:column;padding:140px clamp(20px,5vw,72px) 80px;border-radius:0 0 32px 32px;overflow:hidden;font-family:inherit}
 .hero2>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(8,25,50,.35),rgba(8,25,50,.15) 40%,rgba(8,25,50,.72))}
 .hero2>*:not(img){position:relative;z-index:2}
@@ -133,8 +133,9 @@ body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}b
 .h2content{margin-top:auto;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
 .h2content h1{font-weight:500;font-size:clamp(38px,4.8vw,72px);line-height:1.06;letter-spacing:-.025em}
 .h2ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.h2content p{font-size:17px;line-height:1.6;opacity:.92}
-header:not(.solid){opacity:0;pointer-events:none}header{transition:opacity .3s}body.open header{opacity:1;pointer-events:auto}
+header{transition:opacity .3s}body.open header{opacity:1;pointer-events:auto}
 @media(max-width:860px){.h2links{display:none}.h2content{grid-template-columns:1fr;gap:20px}}
+.fp{position:fixed;left:16px;bottom:16px;z-index:60;display:flex;align-items:center;gap:10px;background:#0b1b30;color:#fff;border-radius:99px;padding:6px;font:500 13px/1 Inter,sans-serif;box-shadow:0 8px 30px rgba(0,0,0,.25)}.fp span{min-width:190px;text-align:center}.fp button{width:34px;height:34px;border-radius:50%;border:0;background:#fff;color:#0b1b30;cursor:pointer}
 </style></head><body>
 <header id="hd"><a class="logo" href="#top">coro<i></i>entis</a>
 <div class="tools"><form class="search" onsubmit="event.preventDefault();go(this.q.value)"><input name="q" placeholder="Search" aria-label="Search" style="border:0;outline:0;font:inherit;color:inherit;width:130px;background:none"><button style="border:0;background:none;cursor:pointer;padding:0"><span>⌕</span></button></form><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')"><b></b></button></div></header>
@@ -142,9 +143,6 @@ header:not(.solid){opacity:0;pointer-events:none}header{transition:opacity .3s}b
 <nav class="menu" onclick="if(event.target.tagName=='A')document.body.classList.remove('open')"><a href="#top">Home</a><a href="#solutions">Solutions</a><a href="#how">How it works</a><a href="#evidence">Evidence</a><a href="#about">About us</a><a href="#lab">From the lab</a><a href="#find">Contact</a></nav>
 <section class="hero2" id="top">
   <img src="or.jpg" alt="Cardiologists in the cath lab">
-  <div class="h2nav"><a class="logo" href="#top">coro<i></i>entis</a>
-    <div class="h2links"><a href="#about">Who we are</a><a href="#how">Technology</a><a href="#evidence">Evidence</a><a href="#lab">Insights</a><a href="#find">Contact</a></div>
-    <a class="hbtn hdark" href="#find">Talk to our team</a></div>
   <div class="h2content">
     <div><h1>See the whole coronary circulation</h1>
       <div class="h2ctas"><a class="hbtn hdark" href="#how">How it works</a><a class="hbtn hlight" href="#evidence">Read the evidence</a></div></div>
@@ -238,5 +236,12 @@ p.onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});n.onclick=()=>t.scrol
 const up=()=>{p.disabled=t.scrollLeft<5;n.disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-5};t.addEventListener('scroll',up);up();
 function go(q){q=q.toLowerCase();const m={flow:'#solutions',mrr:'#lab',esc:'#lab',contact:'#find',abbott:'#find',about:'#about'};location.hash=Object.keys(m).find(k=>q.includes(k))?m[Object.keys(m).find(k=>q.includes(k))]:'#solutions'}
 addEventListener('keydown',e=>{if(e.key=='Escape')document.body.classList.remove('open')})
+</script>
+<div class="fp" aria-label="Font picker"><button onclick="setF(fi-1)" aria-label="Previous font">←</button><span id="fn"></span><button onclick="setF(fi+1)" aria-label="Next font">→</button></div>
+<script>
+const FONTS=['Poppins', 'Inter', 'Space Grotesk', 'Syne', 'Fraunces', 'Playfair Display', 'DM Serif Display', 'Instrument Serif', 'IBM Plex Sans', 'IBM Plex Mono', 'Unbounded', 'Bricolage Grotesque', 'Sora', 'Manrope', 'Cormorant Garamond', 'Archivo', 'Lexend', 'Libre Baskerville', 'Bebas Neue', 'Nunito'];let fi=0;
+function setF(i){fi=(i+FONTS.length)%FONTS.length;document.documentElement.style.setProperty('--font',"'"+FONTS[fi]+"'");document.getElementById('fn').textContent=(fi+1)+'/20  '+FONTS[fi];history.replaceState(null,'','?font='+fi+location.hash)}
+setF(+(new URLSearchParams(location.search).get('font')||0));
+addEventListener('keydown',e=>{if(e.target.tagName=='INPUT')return;if(e.key=='ArrowRight')setF(fi+1);if(e.key=='ArrowLeft')setF(fi-1)});
 </script>
 </body></html>
