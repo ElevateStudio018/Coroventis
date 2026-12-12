@@ -1,0 +1,101 @@
+/* Coroventis design tokens
+   Strukturen speglar Academic Works designsystem (palettskalor, rundningar,
+   typskala, easing), men färger och typsnitt är Coroventis egna.
+
+   Palettroller:
+   abyss  = mörk bas, bär hela sektioner        (AW: pine)
+   mist   = ljus ton för ytor, inputs, linjer    (AW: eucalyptus)
+   signal = highlight på mörk botten, CTA        (AW: lemon)
+   blue   = Coroventis profilblå, primär på ljust
+   artery, thermal, rose = signaturaccenter      (AW: coral, orange, rose)
+*/
+:root {
+  /* abyss – mörk bas */
+  --color-abyss-300: #071a2c;
+  --color-abyss-200: #0a2339;
+  --color-abyss-100: #0e3050;
+  --color-abyss-50:  #3a5a78;
+  --color-abyss-25:  #5c7a96;
+
+  /* mist – ljus ton */
+  --color-mist-100: #edf4f9;
+  --color-mist-200: #e1e8ee;
+  --color-mist-300: #d2dde6;
+  --color-mist-500: #b3c3d0;
+
+  /* signal – highlight på mörkt */
+  --color-signal-50:  #e2f2fe;
+  --color-signal-100: #c4e5fd;
+  --color-signal-200: #9dd4fb;
+  --color-signal-300: #6dbdf6;
+
+  /* blue – profilfärgen från coroventis.se */
+  --color-blue-500: #1c75bc;
+  --color-blue-600: #165f99;
+
+  /* signaturaccenter */
+  --color-artery-100:  #f07a70;
+  --color-artery-200:  #e2584f;
+  --color-thermal-100: #f4a640;
+  --color-rose-100:    #f5a3bf;
+
+  /* neutraler */
+  --color-light: #f9fcfe;   /* off-white, används i stället för #fff */
+  --color-white: #ffffff;
+  --color-dark:  #071a2c;
+  --color-ink:   #383d41;   /* gammal profilgrå, för brödtext på ljust */
+  --color-grey-600: #808891;
+
+  /* semantiskt */
+  --color-border: var(--color-mist-300);
+  --color-input-border: var(--color-mist-200);
+  --color-input-border-hover: var(--color-mist-500);
+  --color-input-border-active: var(--color-abyss-200);
+
+  /* typsnitt */
+  --font-serif: "Roboto Serif", ui-serif, Georgia, serif;   /* rubriker, Light 300 */
+  --font-sans:  "Roboto", ui-sans-serif, system-ui, sans-serif;
+  --font-mono:  "Roboto Mono", ui-monospace, monospace;    /* data, index */
+  --font-weight-light: 300;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --tracking-tight: -.025em;
+
+  /* typskala (rem / radhöjd), identisk med AW */
+  --text-xs: .75rem;   --text-xs--lh: 1.333;
+  --text-sm: .875rem;  --text-sm--lh: 1.43;
+  --text-base: 1rem;   --text-base--lh: 1.5;
+  --text-lg: 1.125rem; --text-lg--lh: 1.556;
+  --text-xl: 1.25rem;  --text-xl--lh: 1.4;
+  --text-2xl: 1.5rem;  --text-2xl--lh: 1.333;
+  --text-3xl: 1.875rem;--text-3xl--lh: 1.2;
+  --text-4xl: 2.25rem; --text-4xl--lh: 1.111;
+  --text-5xl: 3rem;    --text-5xl--lh: 1;
+  --text-7xl: 4.5rem;  --text-7xl--lh: 1;
+
+  /* rundningar, identiska med AW */
+  --radius: .5rem;                 /* 8  – små element */
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: 12px;               /* knappar, inputs, listlänkar */
+  --radius-2xl: 16px;              /* kort – standard */
+  --radius-3xl: 20px;
+  --radius-4xl: 24px;              /* stora paneler */
+  --radius-6xl: 32px;
+  --radius-full: 9999px;           /* pills, märken */
+
+  /* layout */
+  --spacing: .25rem;
+  --container: 80rem;
+  --gutter: max(2rem, calc((100vw - 80rem) / 2 + 2rem));
+  --section-y: 6rem;               /* py-24 */
+
+  /* rörelse */
+  --ease: cubic-bezier(.17, .67, .59, 1.05);
+  --ease-out: cubic-bezier(0, 0, .2, 1);
+  --ease-overshoot: cubic-bezier(.4, .93, .6, 1.1);
+  --duration: .15s;
+
+  /* signatur: diagonalt färgsnitt över bild */
+  --skew: 10.5deg;
+}

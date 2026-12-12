@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Coroventis designpaket</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&family=Roboto+Mono:wght@400;500&family=Roboto+Serif:opsz,wght@8..144,300;8..144,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tokens.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font:400 1rem/1.5 var(--font-sans);color:var(--color-abyss-300);background:var(--color-light);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+.wrap{padding:0 var(--gutter)}
+.serif{font-family:var(--font-serif);font-weight:300;letter-spacing:var(--tracking-tight)}
+.lbl{font-size:var(--text-sm)}
+.dark{background:var(--color-abyss-300);color:var(--color-light)}
+.tint{background:var(--color-mist-100)}
+section{padding:var(--section-y) 0}
+h2.sec{font:300 var(--text-5xl)/1.05 var(--font-serif);letter-spacing:var(--tracking-tight);margin:.5rem 0 3rem}
+.note{color:var(--color-abyss-50);max-width:56ch;margin:-2rem 0 3rem}
+.dark .note{color:var(--color-mist-500)}
+
+/* --- knappar --- */
+.btn{display:inline-flex;align-items:center;gap:.5rem;height:3rem;padding:0 1.25rem;border-radius:var(--radius-xl);font:500 var(--text-sm) var(--font-sans);transition:transform var(--duration) var(--ease-overshoot),background var(--duration);cursor:pointer;border:0}
+.btn:hover{transform:translateY(-2px)}
+.btn-dark{background:var(--color-abyss-300);color:var(--color-signal-200)}
+.btn-signal{background:var(--color-signal-300);color:var(--color-abyss-300)}
+.btn-blue{background:var(--color-blue-500);color:#fff}
+.btn-light{background:var(--color-light);color:var(--color-abyss-300)}
+.btn-ghost{background:var(--color-mist-100);color:var(--color-abyss-300)}
+.btn-sm{height:2.5rem;padding:0 1rem}
+.ico{width:2.5rem;height:2.5rem;border-radius:var(--radius-xl);display:inline-grid;place-items:center;flex:none;transition:transform var(--duration) var(--ease-overshoot)}
+.ico svg{width:16px;height:16px}
+.ico-signal{background:var(--color-signal-300);color:var(--color-abyss-300)}
+.ico-dark{background:var(--color-abyss-300);color:var(--color-light)}
+.ico-light{background:var(--color-light);color:var(--color-abyss-300)}
+.badge{display:inline-flex;align-items:center;height:1.75rem;padding:0 .75rem;border-radius:var(--radius-full);background:var(--color-rose-100);font:500 var(--text-sm) var(--font-mono)}
+.chip{display:inline-flex;align-items:center;height:1.75rem;padding:0 .75rem;border-radius:var(--radius-full);font:500 var(--text-xs) var(--font-mono);letter-spacing:.04em;text-transform:uppercase}
+
+/* --- hero --- */
+.hero{position:relative;height:min(92vh,820px);min-height:560px;overflow:hidden;color:var(--color-light);display:flex;align-items:flex-end;justify-content:center;text-align:center}
+.hero .bg{position:absolute;inset:0}
+.hero .bg img{width:100%;height:100%;object-fit:cover;filter:brightness(1.15) contrast(.95)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(7,26,44,.55))}
+.hero .split{position:absolute;inset:0;background:var(--color-artery-100);clip-path:polygon(0 0,58% 0,38% 100%,0 100%);mix-blend-mode:color;opacity:.95}
+.hero .split2{position:absolute;inset:0;background:var(--color-abyss-50);clip-path:polygon(58% 0,100% 0,100% 100%,38% 100%);mix-blend-mode:color;opacity:.9}
+.hero .tx{position:relative;padding:0 1rem 8.5rem;max-width:58rem}
+.hero h1{font:300 clamp(2.75rem,6.4vw,5.5rem)/1 var(--font-serif);letter-spacing:-.035em}
+.hero p{font-size:var(--text-lg);margin-top:1rem;opacity:.95}
+.tabs{position:absolute;left:50%;bottom:0;transform:translateX(-50%);display:flex;gap:.25rem;padding:.375rem;background:var(--color-light);border-radius:var(--radius-xl) var(--radius-xl) 0 0;white-space:nowrap}
+.tabs button{border:0;background:none;height:2.5rem;padding:0 1rem;border-radius:var(--radius-lg);font:400 var(--text-sm) var(--font-sans);color:var(--color-abyss-300);cursor:pointer}
+.tabs button.on{background:var(--color-signal-200)}
+
+/* --- intro / sök --- */
+.intro{display:grid;grid-template-columns:1fr 20rem;gap:3rem;align-items:start;padding:5rem 0}
+.intro h2{font:300 var(--text-5xl)/1.05 var(--font-serif);letter-spacing:var(--tracking-tight)}
+.form{display:grid;grid-template-columns:1fr 1fr auto;gap:.5rem;margin-top:2.5rem;align-items:end}
+.field label{display:block;font-size:var(--text-sm);margin-bottom:.5rem}
+.field input,.field select{width:100%;height:2.75rem;border-radius:var(--radius-lg);border:1px solid var(--color-input-border);background:var(--color-mist-100);padding:0 .875rem;font:400 var(--text-sm) var(--font-sans);color:var(--color-abyss-300);transition:border-color var(--duration)}
+.field input:hover{border-color:var(--color-input-border-hover)}.field input:focus{outline:0;border-color:var(--color-input-border-active)}
+.meta{display:flex;align-items:center;gap:.5rem;margin-top:1rem;font-size:var(--text-sm)}
+.cta-card{background:var(--color-abyss-300);color:var(--color-light);border-radius:var(--radius-2xl);padding:1.25rem;min-height:15rem;display:flex;flex-direction:column}
+.cta-card h3{font:300 var(--text-2xl)/1.2 var(--font-serif)}
+.cta-card .ft{margin-top:auto;display:flex;justify-content:space-between;align-items:center;color:var(--color-signal-200);font-size:var(--text-sm)}
+
+/* --- statistik --- */
+.stats-hd{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:end;margin-bottom:3rem}
+.stats-hd h2{font:300 var(--text-5xl)/1.05 var(--font-serif);letter-spacing:var(--tracking-tight);margin-top:.25rem}
+.stats-hd p{font-size:var(--text-lg);color:var(--color-mist-300)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem}
+.stat{position:relative;overflow:hidden;border-radius:var(--radius-2xl);background:var(--color-abyss-200);min-height:15rem;padding:1.25rem;display:flex;flex-direction:column;isolation:isolate}
+.stat .lbl{position:relative;z-index:2}
+.stat b{position:relative;z-index:2;margin-top:auto;font:300 clamp(3rem,5vw,4.5rem)/1 var(--font-serif);letter-spacing:-.03em;color:var(--color-signal-200)}
+.stat .shape{position:absolute;inset:0 -30% 0 48%;transform:skewX(calc(var(--skew) * -1));transform-origin:bottom left;overflow:hidden;z-index:1}
+.stat .shape img{width:140%;height:100%;object-fit:cover;transform:skewX(var(--skew));margin-left:-20%}
+.stat .shape.c{background:var(--color-artery-100)}.stat .shape.t{background:var(--color-thermal-100)}
+
+/* --- citat --- */
+.quote{display:grid;grid-template-columns:1fr 1fr}
+.quote .l{background:var(--color-light);color:var(--color-abyss-300);padding:3rem var(--gutter);padding-right:3rem;display:flex;flex-direction:column;min-height:28rem}
+.quote blockquote{font:300 var(--text-4xl)/1.2 var(--font-serif);letter-spacing:-.02em;color:var(--color-mist-500);margin:auto 0 2.5rem}
+.quote blockquote em{font-style:normal;color:var(--color-abyss-300)}
+.quote .by{display:flex;justify-content:space-between;align-items:center;color:var(--color-abyss-25)}
+.quote .r{position:relative;overflow:hidden}.quote .r img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(1.1)}
+
+/* --- insikter --- */
+.ins{display:grid;grid-template-columns:18rem 1fr;gap:3rem}
+.ins h2{font:300 var(--text-4xl)/1.1 var(--font-serif);letter-spacing:var(--tracking-tight);margin:.5rem 0 1.75rem}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.card img{aspect-ratio:16/10;object-fit:cover;border-radius:var(--radius-2xl);width:100%}
+.card .m{font:500 var(--text-xs) var(--font-sans);letter-spacing:.06em;text-transform:uppercase;margin:.875rem 0 .25rem;color:var(--color-mist-300)}
+.card h3{font:300 var(--text-2xl)/1.2 var(--font-serif)}
+.card p{font-size:var(--text-sm);color:var(--color-mist-500);margin-top:.375rem}
+
+/* --- tjänstekort --- */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.svc a{background:var(--color-light);border-radius:var(--radius-4xl);padding:2.25rem;min-height:16rem;display:flex;flex-direction:column;transition:transform .3s var(--ease-overshoot)}
+.svc a:hover{transform:translateY(-4px)}
+.svc .gl{width:3.5rem;height:3.5rem;color:var(--color-abyss-300)}
+.svc h3{font:300 var(--text-4xl)/1.1 var(--font-serif);letter-spacing:var(--tracking-tight);margin-top:auto;padding-top:2.5rem}
+.svc span{display:inline-flex;gap:.375rem;align-items:center;font-size:var(--text-sm);margin-top:1rem}
+
+/* --- listlänkar --- */
+.lists{display:grid;grid-template-columns:1fr 1fr;gap:2rem;max-width:48rem}
+.lists h3{font:300 var(--text-2xl)/1.2 var(--font-serif);margin:1rem 0 .375rem}
+.lists p{font-size:var(--text-sm);color:var(--color-mist-300);margin-bottom:1.25rem}
+.ll{display:flex;justify-content:space-between;align-items:center;height:3rem;padding:0 1rem;border-radius:var(--radius-xl);background:var(--color-mist-100);color:var(--color-abyss-300);font-size:var(--text-sm);margin-bottom:.5rem;transition:background var(--duration)}
+.ll:hover{background:var(--color-signal-100)}
+
+/* --- FAQ --- */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.faq details{background:var(--color-light);border-radius:var(--radius-2xl);padding:.5rem}
+.faq summary{list-style:none;display:flex;gap:.875rem;align-items:center;cursor:pointer;font-size:var(--text-sm);min-height:2.5rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq details[open] .ico{transform:rotate(90deg)}
+.faq details p{padding:.5rem .5rem .75rem 3.375rem;font-size:var(--text-sm);color:var(--color-abyss-50)}
+
+/* --- flytande nav --- */
+.fnav{position:fixed;left:50%;bottom:1rem;transform:translateX(-50%);z-index:50;width:min(calc(100% - 2rem),68rem);display:flex;align-items:center;gap:1.5rem;padding:.5rem .5rem .5rem 1.25rem;border-radius:var(--radius-2xl);background:rgba(249,252,254,.9);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 10px 40px rgba(7,26,44,.14)}
+.fnav nav{display:flex;gap:1.5rem;font-size:var(--text-sm);margin:0 auto}
+.fnav .r{display:flex;gap:.5rem}
+
+/* --- footer --- */
+footer{padding:5rem 0 7rem;overflow:hidden}
+.fcols{display:grid;grid-template-columns:1.2fr repeat(4,1fr);gap:2rem;font-size:var(--text-sm)}
+.fcols h4{font:300 var(--text-xl) var(--font-serif);margin-bottom:1rem;color:var(--color-light)}
+.fcols a{display:block;color:var(--color-mist-300);margin-bottom:.5rem}
+.soc{display:flex;gap:.5rem}
+.word{white-space:nowrap;font:300 clamp(6rem,18vw,15rem)/1 var(--font-serif);letter-spacing:-.04em;color:var(--color-abyss-100);margin:4rem 0 2rem;display:flex;width:max-content;animation:mq 60s linear infinite}
+.word span{padding-right:.4em}
+@keyframes mq{to{transform:translateX(-50%)}}
+.fb{display:flex;justify-content:space-between;align-items:center;gap:1rem;font-size:var(--text-xs);color:var(--color-mist-500);flex-wrap:wrap}
+
+/* --- dokumentation av paketet --- */
+.doc{background:var(--color-mist-100);border-top:1px solid var(--color-border)}
+.pal{display:grid;grid-template-columns:repeat(auto-fill,minmax(15rem,1fr));gap:1rem}
+.pal .p{background:var(--color-light);border-radius:var(--radius-2xl);overflow:hidden}
+.pal .p h4{font:400 var(--text-sm) var(--font-sans);padding:.875rem 1rem .25rem}
+.pal .p small{display:block;padding:0 1rem .75rem;color:var(--color-abyss-50);font-size:var(--text-xs)}
+.sw{display:flex;justify-content:space-between;align-items:center;height:2.75rem;padding:0 1rem;font:400 var(--text-xs) var(--font-mono)}
+.types{display:grid;gap:1.5rem;background:var(--color-light);border-radius:var(--radius-2xl);padding:2rem}
+.types div{display:grid;grid-template-columns:9rem 1fr;align-items:baseline;gap:1rem;border-bottom:1px solid var(--color-border);padding-bottom:1.25rem}
+.types div:last-child{border:0;padding:0}
+.types code{font:400 var(--text-xs) var(--font-mono);color:var(--color-abyss-50)}
+.radii{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));gap:1rem}
+.radii div{background:var(--color-light);padding:1rem;border-radius:var(--radius-2xl)}
+.radii i{display:block;height:5rem;background:var(--color-abyss-300);margin-bottom:.75rem}
+.radii code{font:400 var(--text-xs) var(--font-mono)}
+.comp{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;background:var(--color-light);border-radius:var(--radius-2xl);padding:1.5rem;margin-bottom:1rem}
+.comp.d{background:var(--color-abyss-300)}
+.map{width:100%;border-collapse:collapse;background:var(--color-light);border-radius:var(--radius-2xl);overflow:hidden;font-size:var(--text-sm)}
+.map th,.map td{text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--color-border);vertical-align:top}
+.map th{font:500 var(--text-xs) var(--font-mono);text-transform:uppercase;letter-spacing:.06em;color:var(--color-abyss-50)}
+.dot{display:inline-block;width:.75rem;height:.75rem;border-radius:3px;vertical-align:-1px;margin-right:.375rem;border:1px solid rgba(0,0,0,.08)}
+h3.sub{font:300 var(--text-3xl)/1.2 var(--font-serif);margin:3.5rem 0 1.25rem}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media(max-width:900px){
+ .intro,.stats-hd,.quote,.ins,.svc,.faq{grid-template-columns:1fr}
+ .stats,.cards{grid-template-columns:1fr}
+ .form{grid-template-columns:1fr}
+ .quote .r{min-height:18rem}
+ .fnav nav{display:none}.fnav{justify-content:space-between}
+ .fcols{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ .wrap{padding:0 1rem}
+ .hero h1{font-size:2.5rem}
+ .intro h2,.stats-hd h2,h2.sec{font-size:2.25rem}
+ .lists{grid-template-columns:1fr}
+ .tabs button{padding:0 .625rem;font-size:.75rem}
+ .quote blockquote{font-size:1.75rem}
+ .svc h3{font-size:1.875rem}
+ .types div{grid-template-columns:1fr;gap:.25rem}
+ .map{display:block;overflow-x:auto}
+ .fcols{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ EXEMPELSIDA ============ -->
+<section class="hero" style="padding:0">
+  <div class="bg"><img src="assets/or.jpg" alt="Interventionsteam under ett ingrepp"></div>
+  <div class="split"></div><div class="split2"></div>
+  <div class="tx">
+    <h1>See the full picture</h1>
+    <p>CoroFlow measures both epicardial and microvascular physiology – wirelessly, in the cath lab, with one platform.</p>
+  </div>
+  <div class="tabs" role="tablist">
+    <button class="on">For cardiologists</button><button>For researchers</button><button>For hospitals</button>
+  </div>
+</section>
+
+<div class="wrap">
+  <div class="intro">
+    <div>
+      <h2>Unexplained angina?<br>Start with the microcirculation.</h2>
+      <div class="form">
+        <div class="field"><label for="q">Which index do you need?</label><input id="q" placeholder="IMR, CFR, MRR, FFR …"></div>
+        <div class="field"><label for="w">Where?</label><input id="w" placeholder="Country, hospital …"></div>
+        <button class="btn btn-dark">Find <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+      </div>
+      <div class="meta"><span class="badge">11</span> physiological indices in one system</div>
+    </div>
+    <a class="cta-card" href="#">
+      <h3>Contact your Abbott representative</h3>
+      <div class="ft">Get started <span class="ico ico-signal"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+    </a>
+  </div>
+</div>
+
+<section class="dark">
+  <div class="wrap">
+    <div class="stats-hd"><div><span class="lbl">Clinical need</span><h2>Coronary disease in numbers</h2></div>
+      <p>Angiography resolves the epicardial arteries. Most of the coronary circulation stays out of view.</p></div>
+    <div class="stats">
+      <div class="stat"><span class="lbl">Share that is microcirculation</span><b>95%</b><div class="shape"><img src="assets/micro.jpg" alt=""></div></div>
+      <div class="stat"><span class="lbl">Angina without obstruction</span><b>30–50%</b><div class="shape c"></div></div>
+      <div class="stat"><span class="lbl">Angina after successful PCI</span><b>≤30%</b><div class="shape"><img src="assets/angio.jpg" alt="" style="filter:grayscale(1)"></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="dark quote" style="padding:0">
+  <div class="l">
+    <span class="lbl">ESC Guidelines</span>
+    <blockquote>Guidewire-based <em>CFR and/or microcirculatory resistance</em> measurements should be considered in patients with persistent symptoms.</blockquote>
+    <div class="by"><span class="lbl">ESC chronic coronary syndromes, 2019</span>
+      <span style="display:flex;gap:.25rem"><span class="ico ico-dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3 5 8l5 5"/></svg></span><span class="ico ico-dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></span></span></div>
+  </div>
+  <div class="r"><img src="assets/angio.jpg" alt="Koronarangiogram"></div>
+</section>
+
+<section class="dark">
+  <div class="wrap ins">
+    <div><span class="lbl">Insights</span><h2>Research and methods behind CoroFlow</h2><a class="btn btn-light btn-sm" href="#">More insights</a></div>
+    <div class="cards">
+      <a class="card" href="#"><img src="assets/angio.jpg" alt=""><div class="m">Method · 6 min read</div><h3>Bolus thermodilution, step by step</h3><p>How CFR and IMR are calculated from the transit mean time.</p></a>
+      <a class="card" href="#"><img src="assets/micro.jpg" alt=""><div class="m">Research · 8 min read</div><h3>MRR: a specific microvascular index</h3><p>Continuous thermodilution, absolute flow and resistance.</p></a>
+      <a class="card" href="#"><img src="assets/lab.jpg" alt="" style="background:#fff;object-fit:contain"><div class="m">Product · 4 min read</div><h3>Installing CoroFlow with no downtime</h3><p>Wireless lab integration, DICOM and PACS.</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <h2 class="sec" style="text-align:center;margin-top:0">Measure the whole coronary circulation</h2>
+    <div class="svc">
+      <a href="#"><svg class="gl" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M28 52V30M28 30 14 16M28 30l14-14M14 16 8 6M14 16l-4 10M42 16l6-10M42 16l4 10"/></svg>
+        <h3>Microvascular physiology: CFR, IMR, MRR</h3><span>Microcirculation <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+      <a href="#"><svg class="gl" viewBox="0 0 56 56" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 30h10l5-14 8 28 6-20 4 6h15"/></svg>
+        <h3>Epicardial physiology: FFR, RFR, Pd/Pa</h3><span>Epicardial <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
+    </div>
+  </div>
+</section>
+
+<section class="dark">
+  <div class="wrap">
+    <h2 class="sec" style="text-align:center;margin-top:0">Explore by index and method</h2>
+    <div class="lists" style="margin:0 auto">
+      <div><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="11"/><circle cx="24" cy="24" r="3" fill="currentColor"/></svg>
+        <h3>Choose an index</h3><p>Go straight to the measurement you need.</p>
+        <a class="ll" href="#">IMR – microvascular resistance <span>→</span></a><a class="ll" href="#">CFR – coronary flow reserve <span>→</span></a><a class="ll" href="#">MRR – resistance reserve <span>→</span></a><a class="ll" href="#">FFR / RFR <span>→</span></a></div>
+      <div><svg width="48" height="48" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 34c8 0 8-20 16-20s8 20 16 20 8-10 8-10"/></svg>
+        <h3>Choose a method</h3><p>How the signal becomes a number.</p>
+        <a class="ll" href="#">Bolus thermodilution <span>→</span></a><a class="ll" href="#">Continuous thermodilution <span>→</span></a><a class="ll" href="#">Pressure-derived indices <span>→</span></a></div>
+    </div>
+  </div>
+</section>
+
+<section class="tint">
+  <div class="wrap">
+    <h2 class="sec" style="margin-top:0">Questions and answers</h2>
+    <div class="faq">
+      <details open><summary><span class="ico ico-dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></span>What is CoroFlow?</summary><p>A platform that calculates epicardial and microvascular physiology from Abbott's wireless PressureWire X.</p></details>
+      <details><summary><span class="ico ico-dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></span>Is CoroFlow FDA cleared?</summary><p>Yes – most recently under 510(k) K252238, October 2025.</p></details>
+      <details><summary><span class="ico ico-dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></span>What is the difference between IMR and MRR?</summary><p>IMR uses bolus thermodilution. MRR uses continuous thermodilution and absolute flow, and is specific to the microcirculation.</p></details>
+      <details><summary><span class="ico ico-dark"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="m6 3 5 5-5 5"/></svg></span>Where do I order?</summary><p>Abbott Medical distributes CoroFlow worldwide. Contact your local representative.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer class="dark">
+  <div class="wrap">
+    <div class="fcols">
+      <div class="soc"><span class="ico ico-signal">in</span><span class="ico ico-signal">▶</span></div>
+      <div><h4>Platform</h4><a href="#">CoroFlow</a><a href="#">Indices</a><a href="#">Integration</a></div>
+      <div><h4>Science</h4><a href="#">Methods</a><a href="#">Clinical data</a><a href="#">Publications</a></div>
+      <div><h4>Support</h4><a href="#">Abbott contact</a><a href="#">Instructions for use</a><a href="#">Vulnerability policy</a></div>
+      <div><h4>About</h4><a href="#">Coroventis</a><a href="#">Uppsala</a><a href="#">Contact</a></div>
+    </div>
+  </div>
+  <div class="word" aria-hidden="true"><span>See the full picture ◆</span><span>See the full picture ◆</span><span>See the full picture ◆</span><span>See the full picture ◆</span></div>
+  <div class="wrap fb"><img src="assets/logo.png" alt="Coroventis" width="130" style="filter:brightness(0) invert(1)"><span>© Coroventis Research AB · Ulls väg 29 A, Uppsala</span></div>
+</footer>
+
+<!-- ============ DOKUMENTATION ============ -->
+<section class="doc">
+  <div class="wrap">
+    <span class="lbl">Designpaket</span>
+    <h2 class="sec">Coroventis × AW-struktur</h2>
+    <p class="note">Samma uppbyggnad som Academic Works system: en mörk bas, en ljus ton, en highlight och tre signaturaccenter. Rundningar, typskala och easing är identiska. Färger och typsnitt är Coroventis egna: profilblått #1c75bc, den gamla gråskalan och Roboto-familjen. Alla tokens finns i tokens.css.</p>
+
+    <h3 class="sub">Paletter</h3>
+    <div class="pal">
+      <div class="p"><h4>abyss – mörk bas</h4><small>Bär hela sektioner. Ersätter AW pine.</small>
+        <div class="sw" style="background:#071a2c;color:#fff">300<span>#071a2c</span></div><div class="sw" style="background:#0a2339;color:#fff">200<span>#0a2339</span></div><div class="sw" style="background:#0e3050;color:#fff">100<span>#0e3050</span></div><div class="sw" style="background:#3a5a78;color:#fff">50<span>#3a5a78</span></div><div class="sw" style="background:#5c7a96;color:#fff">25<span>#5c7a96</span></div></div>
+      <div class="p"><h4>mist – ljus ton</h4><small>Ytor, inputs, linjer. Ersätter eucalyptus.</small>
+        <div class="sw" style="background:#edf4f9">100<span>#edf4f9</span></div><div class="sw" style="background:#e1e8ee">200<span>#e1e8ee</span></div><div class="sw" style="background:#d2dde6">300<span>#d2dde6</span></div><div class="sw" style="background:#b3c3d0">500<span>#b3c3d0</span></div></div>
+      <div class="p"><h4>signal – highlight</h4><small>Knappar och siffror på mörkt. Ersätter lemon.</small>
+        <div class="sw" style="background:#e2f2fe">50<span>#e2f2fe</span></div><div class="sw" style="background:#c4e5fd">100<span>#c4e5fd</span></div><div class="sw" style="background:#9dd4fb">200<span>#9dd4fb</span></div><div class="sw" style="background:#6dbdf6">300<span>#6dbdf6</span></div></div>
+      <div class="p"><h4>blue + accenter</h4><small>Profilblått på ljust. Accenterna ersätter coral, orange och rose.</small>
+        <div class="sw" style="background:#1c75bc;color:#fff">blue 500<span>#1c75bc</span></div><div class="sw" style="background:#e2584f;color:#fff">artery<span>#e2584f</span></div><div class="sw" style="background:#f4a640">thermal<span>#f4a640</span></div><div class="sw" style="background:#f5a3bf">rose<span>#f5a3bf</span></div><div class="sw" style="background:#f9fcfe">light<span>#f9fcfe</span></div></div>
+    </div>
+
+    <h3 class="sub">Typografi</h3>
+    <div class="types">
+      <div><code>7xl · Serif 300</code><span class="serif" style="font-size:4.5rem;line-height:1">See the full picture</span></div>
+      <div><code>5xl · Serif 300</code><span class="serif" style="font-size:3rem;line-height:1.05">Coronary disease in numbers</span></div>
+      <div><code>2xl · Serif 300</code><span class="serif" style="font-size:1.5rem">Bolus thermodilution, step by step</span></div>
+      <div><code>lg · Roboto 400</code><span style="font-size:1.125rem">Angiography resolves the epicardial arteries. Most of the circulation stays out of view.</span></div>
+      <div><code>sm · Roboto 400</code><span style="font-size:.875rem">Label, navigation, list links</span></div>
+      <div><code>xs · Mono 500</code><span style="font:500 .75rem var(--font-mono);letter-spacing:.06em;text-transform:uppercase">Method · 6 min read · IMR ≤ 25</span></div>
+    </div>
+
+    <h3 class="sub">Rundningar</h3>
+    <div class="radii">
+      <div><i style="border-radius:8px"></i><code>lg · 8px</code><br><small>små element</small></div>
+      <div><i style="border-radius:12px"></i><code>xl · 12px</code><br><small>knappar, inputs, listlänkar</small></div>
+      <div><i style="border-radius:16px"></i><code>2xl · 16px</code><br><small>kort, standard</small></div>
+      <div><i style="border-radius:20px"></i><code>3xl · 20px</code><br><small>mellanstora ytor</small></div>
+      <div><i style="border-radius:24px"></i><code>4xl · 24px</code><br><small>tjänstekort</small></div>
+      <div><i style="border-radius:9999px;height:2.5rem;margin-top:2.5rem"></i><code>full</code><br><small>märken, pills</small></div>
+    </div>
+
+    <h3 class="sub">Komponenter</h3>
+    <div class="comp"><button class="btn btn-dark">Find →</button><button class="btn btn-blue">Primary</button><button class="btn btn-ghost">Ghost</button><button class="btn btn-dark btn-sm">Small</button><span class="ico ico-dark">›</span><span class="badge">11</span><span class="chip" style="background:var(--color-mist-200)">Method</span><span class="chip" style="background:var(--color-thermal-100)">Thermal</span></div>
+    <div class="comp d"><button class="btn btn-signal">On dark</button><button class="btn btn-light">Light</button><span class="ico ico-signal">→</span><span class="ico ico-light">›</span></div>
+
+    <h3 class="sub">Översättning från AW</h3>
+    <table class="map">
+      <tr><th>Roll</th><th>Academic Work</th><th>Coroventis</th></tr>
+      <tr><td>Mörk bas</td><td><span class="dot" style="background:#06281f"></span>pine #06281f</td><td><span class="dot" style="background:#071a2c"></span>abyss #071a2c</td></tr>
+      <tr><td>Ljus ton</td><td><span class="dot" style="background:#ebf7f2"></span>eucalyptus #ebf7f2</td><td><span class="dot" style="background:#edf4f9"></span>mist #edf4f9</td></tr>
+      <tr><td>Highlight</td><td><span class="dot" style="background:#ffe870"></span>lemon #ffe870</td><td><span class="dot" style="background:#9dd4fb"></span>signal #9dd4fb</td></tr>
+      <tr><td>Varm accent</td><td><span class="dot" style="background:#fc736c"></span>coral #fc736c</td><td><span class="dot" style="background:#f07a70"></span>artery #f07a70</td></tr>
+      <tr><td>Märke</td><td><span class="dot" style="background:#ff8fbe"></span>rose #ff8fbe</td><td><span class="dot" style="background:#f5a3bf"></span>rose #f5a3bf</td></tr>
+      <tr><td>Off-white</td><td><span class="dot" style="background:#fafffa"></span>#fafffa (grön ton)</td><td><span class="dot" style="background:#f9fcfe"></span>#f9fcfe (blå ton)</td></tr>
+      <tr><td>Rubriker</td><td>Peachi, serif, light</td><td>Roboto Serif 300</td></tr>
+      <tr><td>Brödtext</td><td>Jokker</td><td>Roboto</td></tr>
+      <tr><td>Data</td><td>–</td><td>Roboto Mono (index, värden)</td></tr>
+      <tr><td>Rundningar</td><td>8 / 12 / 16 / 20 / 24 / full</td><td>samma</td></tr>
+      <tr><td>Signaturgrepp</td><td>diagonalt färgsnitt 10,5°, flytande nav, rullande ordmärke</td><td>samma</td></tr>
+    </table>
+  </div>
+</section>
+
+<div class="fnav">
+  <img src="assets/logo.png" alt="Coroventis" width="120">
+  <nav><a href="#">Platform ▾</a><a href="#">Science ▾</a><a href="#">Clinical data</a><a href="#">About ▾</a><a href="#">Support</a></nav>
+  <div class="r"><a class="btn btn-dark btn-sm" href="#">Contact Abbott ▾</a></div>
+</div>
+</body>
+</html>
