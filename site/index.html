@@ -200,10 +200,59 @@ article:hover .hwi>img{transform:scale(1.05)}
 .hshapes{position:absolute!important;inset:0;z-index:2;pointer-events:none}
 .hshapes svg{position:absolute;opacity:0;animation:pop .9s cubic-bezier(.3,1.4,.5,1) forwards}
 .hcurve{position:absolute!important;left:0;right:0;bottom:-1px;width:100%;height:30vh;z-index:2}
-.h2content{z-index:3!important;padding-bottom:4vh;grid-template-columns:1.6fr 1fr!important}.h2content>div{max-width:none}
-.h2content p{max-width:30ch;font-size:18px;margin-bottom:22vh}
+.h2content{z-index:3!important;padding-bottom:4vh;grid-template-columns:1fr!important}.h2content>div{max-width:none}
+.h2content .hlead{max-width:46ch;font-size:19px;margin-top:22px;opacity:.9}
 @keyframes pop{from{opacity:0;transform:translateY(30px) scale(.6) rotate(-15deg)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.hshapes svg{animation:none;opacity:1}}
+
+.mani{padding:140px 0 120px}
+.mtxt{font-weight:600;font-size:clamp(30px,4vw,58px);line-height:1.12;letter-spacing:-.025em;margin-top:18px;max-width:22ch}
+.mtxt .w{color:#c9ced6;transition:color .25s}.mtxt .w.on{color:var(--navy)}
+.bento{padding-top:110px;padding-bottom:60px}
+.bhd{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:36px}.bhd p{color:var(--grey);font-size:17px;line-height:1.6}
+.bg{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:260px 260px;gap:16px}
+.b{position:relative;overflow:hidden;border-radius:24px;padding:28px;display:flex;flex-direction:column;justify-content:space-between;background:var(--bg);color:var(--navy);transition:transform .35s}
+a.b:hover{transform:translateY(-4px)}
+.b small{font-size:14px;font-weight:500;opacity:.75}.b h3{font-weight:600;font-size:clamp(22px,2vw,30px);line-height:1.12;letter-spacing:-.02em}
+.b>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}a.b:hover>img{transform:scale(1.05)}
+.b1,.b5{color:#fff}.b1::after,.b5::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,20,45,.6),transparent 60%)}
+.b>*:not(img){position:relative;z-index:1}
+.b1{grid-column:span 2;grid-row:span 2}
+.b2{background:var(--blue);color:#fff}.b2 b{font-weight:600;font-size:clamp(44px,4.2vw,64px);letter-spacing:-.03em;line-height:1}.b2 p{font-size:14px;opacity:.85}
+.seals{display:flex;gap:10px}.seals span{flex:1;aspect-ratio:1;border-radius:50%;border:2px solid var(--navy);display:grid;place-items:center;text-align:center;font-weight:700;font-size:18px;line-height:1.1}.seals em{font-style:normal;font-weight:500;font-size:10px}
+.b4{background:var(--navy);color:#fff}
+.go{align-self:flex-end;width:42px;height:42px;border-radius:50%;background:#fff;color:var(--ink);display:grid;place-items:center}
+.ev{padding-top:120px}
+.tl{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);border-top:2px solid #e2e8f0;margin-bottom:40px}
+.tl li{position:relative;padding:22px 16px 0 0}.tl li::before{content:"";position:absolute;top:-7px;left:0;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--blue)}
+.tl .hl::before{background:var(--blue)}.tl b{display:block;font-weight:600;font-size:24px;color:var(--navy)}.tl span{color:var(--grey);font-size:15px}
+.pubs{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pub{display:flex;flex-direction:column;border-radius:24px;padding:30px;background:var(--bg);min-height:340px;transition:background .3s,color .3s}
+.pub:hover{background:var(--navy);color:#fff}.pub small{color:var(--blue);font-weight:500}.pub:hover small{color:#9dd4fb}
+.pub h4{font-weight:600;font-size:22px;margin-top:8px;color:inherit}.pub b{margin-top:auto;font-weight:600;font-size:52px;letter-spacing:-.03em;color:var(--blue)}.pub:hover b{color:#fff}
+.pub p{color:var(--grey);font-size:15px;line-height:1.5}.pub:hover p{color:#c9d6e6}.pub span{margin-top:18px;font-weight:600;font-size:14px}
+.reach{display:grid;grid-template-columns:1.4fr 1fr;gap:20px;padding-top:120px}
+.world{background:var(--navy);border-radius:28px;padding:44px;overflow:hidden}.world .wdots{width:100%;height:auto;margin-top:24px}
+.contact{display:flex;flex-direction:column;gap:16px}.cc{background:var(--bg);border-radius:24px;padding:30px;flex:1}
+.cc small{color:var(--blue);font-weight:500}.cc h4{font-weight:600;font-size:22px;color:var(--navy);margin:6px 0 8px}.cc p{color:var(--grey);line-height:1.6}
+.reach .zip{width:auto;margin:0;background:#fff}
+.bl{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;margin-top:40px}
+.feat{position:relative;border-radius:28px;overflow:hidden;min-height:520px;color:#fff;display:flex;align-items:flex-end;padding:36px}
+.feat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .8s}.feat:hover img{transform:scale(1.04)}
+.feat::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(5,20,45,.85),transparent 60%)}
+.feat div{position:relative;z-index:1}.feat h3{font-weight:600;font-size:clamp(26px,2.6vw,38px);letter-spacing:-.02em;margin:12px 0 8px}.feat p{opacity:.85;max-width:44ch}
+.side{display:flex;flex-direction:column}.side a{display:grid;grid-template-columns:140px 1fr;gap:20px;padding:20px 0;border-bottom:1px solid #e2e8f0;align-items:center}
+.side a:first-child{padding-top:0}.side img{width:140px;aspect-ratio:1;object-fit:cover;border-radius:16px}
+.side h5{font-weight:600;color:var(--navy);font-size:19px;margin:8px 0 4px}.side p{color:var(--grey);font-size:14px}
+.pill2{display:inline-block;border-radius:99px;padding:5px 12px;font-size:12px;font-weight:600;background:#e6f0fa;color:var(--blue)}.feat .pill2{background:rgba(255,255,255,.2);color:#fff}
+footer{padding:90px 0 30px}
+.fcols{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}.fcols p{opacity:.75;font-size:14px;line-height:1.7}
+.bigwm{display:flex!important;justify-content:center;font-size:18.5vw;line-height:.9;margin:70px 0 30px;color:#fff;white-space:nowrap;letter-spacing:-.02em}
+.bigwm .vm{height:.98em}
+footer .wrap{max-width:none}
+footer .legal{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.15);padding-top:24px;margin-top:0}
+footer .legal a{display:inline;opacity:1}
+@media(max-width:860px){.bhd,.bl,.reach,.pubs,.fcols{grid-template-columns:1fr}.bg{grid-template-columns:1fr 1fr;grid-template-rows:auto}.b{min-height:220px}.b1,.b5{grid-column:span 2;grid-row:auto;min-height:320px}.tl{grid-template-columns:1fr 1fr}.side a{grid-template-columns:96px 1fr}.side img{width:96px}}
 </style></head><body>
 <header id="hd"><a class="logo" href="#top"><span class="wm">Coro<svg class="vm" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 0 40 28H32L20 11 8 28H0z" fill="#1c75bc"/><path d="M0 28h13l7 15 7-15h13L20 64z" fill="currentColor"/></svg>entis</span></a>
 <div class="tools"><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')"><b></b></button></div></header>
@@ -219,15 +268,15 @@ article:hover .hwi>img{transform:scale(1.05)}
   <svg class="hcurve" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M1440 40C1290 260 880 330 0 400H1440z" fill="#fff"/></svg>
   <div class="h2content">
     <div><h1>See the whole coronary circulation</h1>
+      <p class="hlead">Angiography shows the large arteries. Coroventis measures absolute coronary flow and microvascular resistance in the cath lab, so patients with angina get a diagnosis instead of a guess.</p>
       <div class="h2ctas"><a class="hbtn hdark" href="#how">How it works</a><a class="hbtn hlight" href="#evidence">Read the evidence</a></div></div>
-    <p>Angiography shows the large arteries. Coroventis measures absolute coronary flow and microvascular resistance in the cath lab, so patients with angina get a diagnosis instead of a guess.</p>
   </div>
 </section>
 
-<section class="wrap intro" id="about">
-  <p>We are a <strong>Swedish medtech company</strong>,<br>and a new way of understanding the coronary circulation.</p>
-  <p class="values">Precision<br>Simplicity<br>Evidence</p>
-</section>
+<section class="mani" id="about"><div class="wrap">
+  <p class="eye" style="text-align:left">Why Coroventis</p>
+  <p class="mtxt" id="mtxt">Up to half of all patients with angina have open arteries. The problem sits in vessels too small for the angiogram to see. We make them measurable, in the cath lab, in minutes.</p>
+</div></section>
 
 <section class="num" id="numbers"><div class="wrap">
   <div class="hd"><h2>Coronary disease<br>in numbers</h2><p>Angiography shows the large arteries. Most of the coronary circulation stays out of view.</p></div>
@@ -237,15 +286,14 @@ article:hover .hwi>img{transform:scale(1.05)}
     <div class="stat"><small>Angina after successful PCI</small><b>≤30%</b><div class="sh"><img src="angio.jpg" alt=""></div></div>
   </div></div></section>
 
-<section id="solutions" style="padding-top:110px">
-  <div class="wrap cats-head"><h2>Get to know Coroventis</h2>
-  <div class="ctrl"><button id="prev" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div></div>
-  <div class="track" id="track">
-    <a class="card" href="#about" ><img src="micro.jpg" alt=""><div><small>Microcirculation</small><p>95% of the coronary tree, made measurable.</p></div><span class="go">↗</span></a>
-    <a class="card" href="#about" ><img src="angio.jpg" alt=""><div><small>Diagnostics</small><p>Answers for angina without obstruction.</p></div><span class="go">↗</span></a>
-    <a class="card" href="#about" ><img src="lab.jpg" alt=""><div><small>Technology</small><p>Continuous thermodilution, made simple.</p></div><span class="go">↗</span></a>
-    <a class="card" href="#about" ><img src="or.jpg" alt=""><div><small>Cath lab</small><p>Built into the workflow you already have.</p></div><span class="go">↗</span></a>
-    <a class="card" href="#about" ><img src="micro.jpg" alt=""><div><small>Evidence</small><p>Backed by ESC 2024 guidelines.</p></div><span class="go">↗</span></a>
+<section class="wrap bento" id="solutions">
+  <div class="bhd"><h2>Get to know Coroventis</h2><p>One wire, one catheter and one console. Built in Uppsala, distributed worldwide by Abbott.</p></div>
+  <div class="bg">
+    <a class="b b1" href="#how"><img src="or.jpg" alt=""><div><small>In the cath lab</small><h3>Fits the workflow<br>you already have</h3></div><span class="go">↗</span></a>
+    <div class="b b2"><small>ESC guidelines 2024</small><b>Class I</b><p>Coronary function testing for angina without obstruction.</p></div>
+    <div class="b b3"><small>Regulatory</small><div class="seals"><span>CE</span><span>FDA<br><em>K201881</em></span><span>FDA<br><em>K252238</em></span></div></div>
+    <a class="b b4" href="#find"><small>Partnership</small><h3>Distributed worldwide by Abbott</h3><span class="go">↗</span></a>
+    <a class="b b5" href="#indices"><img src="micro.jpg" alt=""><div><small>Microcirculation</small><h3>95% of the tree,<br>finally measured</h3></div><span class="go">↗</span></a>
   </div>
 </section>
 
@@ -289,48 +337,61 @@ article:hover .hwi>img{transform:scale(1.05)}
   </div></div></section>
 
 <section class="wrap ev" id="evidence">
-  <h2>Evidence</h2>
-  <div class="evg">
-    <div class="evq"><small>ESC guidelines 2024</small><p>Coronary function testing is recommended, class I, for patients with angina and no obstructive disease.</p><div class="badges" style="margin:0"><span style="border-color:#fff;color:#fff">CE marked</span><span style="border-color:#fff;color:#fff">FDA K201881</span><span style="border-color:#fff;color:#fff">FDA K252238</span></div></div>
-    <div class="evl">
-      <a href="https://www.jacc.org/doi/10.1016/j.jacc.2018.09.006" target="_blank" rel="noopener"><span><strong>CorMicA</strong><em>Stratified medicine improves angina outcomes</em></span><i>↗</i></a>
-      <a href="https://academic.oup.com/eurheartj" target="_blank" rel="noopener"><span><strong>Microvascular resistance reserve</strong><em>A new operator-independent index</em></span><i>↗</i></a>
-      <a href="https://www.escardio.org/Guidelines" target="_blank" rel="noopener"><span><strong>ESC 2024 guidelines</strong><em>Chronic coronary syndromes</em></span><i>↗</i></a>
-      <a href="#lab"><span><strong>All publications</strong><em>Peer-reviewed studies and reviews</em></span><i>→</i></a>
-    </div>
+  <p class="eye" style="text-align:left">Evidence</p>
+  <h2 class="hwh" style="text-align:left;margin-bottom:40px">Built on data,<br>recognised in guidelines</h2>
+  <ol class="tl">
+    <li><b>2016</b><span>Coroventis founded in Uppsala</span></li>
+    <li><b>2017</b><span>CE marking</span></li>
+    <li><b>2020</b><span>FDA clearance K201881</span></li>
+    <li class="hl"><b>2024</b><span>ESC guidelines, class I</span></li>
+    <li><b>2025</b><span>FDA clearance K252238</span></li>
+  </ol>
+  <div class="pubs">
+    <a class="pub" href="https://www.jacc.org/doi/10.1016/j.jacc.2018.09.006" target="_blank" rel="noopener"><small>JACC · 2018</small><h4>CorMicA</h4><b>+11.7</b><p>points better angina score with stratified care</p><span>Read study ↗</span></a>
+    <a class="pub" href="https://academic.oup.com/eurheartj" target="_blank" rel="noopener"><small>Eur Heart J</small><h4>Microvascular resistance reserve</h4><b>MRR</b><p>an operator-independent index of microvascular function</p><span>Read study ↗</span></a>
+    <a class="pub" href="https://www.escardio.org/Guidelines" target="_blank" rel="noopener"><small>ESC · 2024</small><h4>Chronic coronary syndromes</h4><b>Class I</b><p>for coronary function testing in ANOCA and INOCA</p><span>Read guideline ↗</span></a>
   </div>
 </section>
 
-<section class="find" id="find">
-  <iframe title="Coroventis, Ulls väg 29 A, Uppsala" src="https://www.openstreetmap.org/export/embed.html?bbox=17.610%2C59.805%2C17.700%2C59.830&amp;layer=mapnik&amp;marker=59.8170%2C17.6560" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) contrast(.9) brightness(1.05)"></iframe>
-  <div class="dome"><p>Coroventis Research AB<br>Ulls väg 29 A, Uppsala, Sweden</p>
-  <p style="font-weight:400;color:var(--grey);font-size:15px;margin-top:8px">Questions about our technology? Leave your email and we'll get back to you.</p>
-  <form class="zip" onsubmit="event.preventDefault();location.href='mailto:info@coroventis.se?subject=Contact%20from%20website&body=Please%20contact%20me%20at%20'+encodeURIComponent(this.e.value)"><input name="e" type="email" required placeholder="Your email" aria-label="Your email" style="border:0;outline:0;font:inherit;color:inherit;background:none;width:100%"><button style="border:0;background:none;cursor:pointer"><span>→</span></button></form></div>
+<section class="wrap reach" id="find">
+  <div class="world">
+    <p class="eye" style="text-align:left;color:#9dd4fb">Worldwide</p>
+    <h2 style="color:#fff">Available wherever<br>Abbott is</h2>
+    <svg viewBox="0 0 600 300" class="wdots" aria-hidden="true"></svg>
+  </div>
+  <div class="contact">
+    <div class="cc"><small>Headquarters</small><h4>Coroventis Research AB</h4><p>Ulls väg 29 A<br>Uppsala, Sweden</p></div>
+    <div class="cc"><small>Sales and support</small><h4>Your Abbott representative</h4><a class="link" href="https://www.cardiovascular.abbott/" target="_blank" rel="noopener">Find your contact ↗</a></div>
+    <form class="zip" onsubmit="event.preventDefault();location.href='mailto:info@coroventis.se?subject=Contact%20from%20website&body=Please%20contact%20me%20at%20'+encodeURIComponent(this.e.value)"><input name="e" type="email" required placeholder="Your email, we'll get back to you" aria-label="Your email" style="border:0;outline:0;font:inherit;color:inherit;background:none;width:100%"><button style="border:0;background:none;cursor:pointer"><span>→</span></button></form>
+  </div>
 </section>
 
 
 <section class="wrap blog" id="lab">
   <div class="cats-head" style="margin:0"><h2>From the lab</h2><a class="link" href="#lab">See all articles</a></div>
-  <div class="grid">
-    <a class="post" href="#about"><img src="angio.jpg" alt=""><h5>What the angiogram doesn't show</h5><p>Why up to half of patients with angina have open arteries.</p></a>
-    <a class="post" href="#about"><img src="micro.jpg" alt=""><h5>MRR explained in five minutes</h5><p>Microvascular resistance reserve and how it is measured.</p></a>
-    <a class="post" href="#about"><img src="lab.jpg" alt=""><h5>ESC 2024 and coronary function testing</h5><p>What the new class I recommendation means for your lab.</p></a>
+  <div class="bl">
+    <a class="feat" href="#lab"><img src="angio.jpg" alt=""><div><span class="pill2">Guide</span><h3>What the angiogram doesn't show</h3><p>Why up to half of patients with angina have open arteries, and what to measure instead.</p></div></a>
+    <div class="side">
+      <a href="#lab"><img src="micro.jpg" alt=""><div><span class="pill2">Explainer</span><h5>MRR explained in five minutes</h5><p>Microvascular resistance reserve and how it is measured.</p></div></a>
+      <a href="#lab"><img src="lab.jpg" alt=""><div><span class="pill2">Guidelines</span><h5>ESC 2024 and coronary function testing</h5><p>What class I means for your lab.</p></div></a>
+      <a href="#lab"><img src="or.jpg" alt=""><div><span class="pill2">News</span><h5>Second FDA clearance</h5><p>K252238 cleared in October 2025.</p></div></a>
+    </div>
   </div>
 </section>
 
-<footer><div class="wrap"><div class="cols">
-  <div><a class="logo" href="#"><span class="wm">Coro<svg class="vm" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 0 40 28H32L20 11 8 28H0z" fill="#1c75bc"/><path d="M0 28h13l7 15 7-15h13L20 64z" fill="currentColor"/></svg>entis</span></a><p style="opacity:.7;font-size:14px;margin-top:16px;line-height:1.6">Coroventis Research AB<br>Ulls väg 29 A, Uppsala, Sweden</p></div>
-  <div><h6>Solutions</h6><a href="#solutions">CoroFlow</a><a href="#solutions">Indices</a><a href="#solutions">Training</a></div>
-  <div><h6>Company</h6><a href="#about">About us</a><a href="#lab">Evidence</a><a href="#find">Contact</a></div>
-  <div><h6>Follow us</h6><a href="https://www.linkedin.com/company/coroventis" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a></div>
-</div><p class="legal">© 2026 Coroventis Research AB</p></div></footer>
+<footer><div class="wrap">
+  <div class="fcols">
+    <div><h6>Technology</h6><a href="#how">How it works</a><a href="#indices">Indices</a><a href="#evidence">Evidence</a></div>
+    <div><h6>Company</h6><a href="#about">About us</a><a href="#lab">From the lab</a><a href="#find">Contact</a></div>
+    <div><h6>Follow</h6><a href="https://www.linkedin.com/company/coroventis" target="_blank" rel="noopener">LinkedIn</a></div>
+    <div><h6>Visit</h6><p>Ulls väg 29 A<br>Uppsala, Sweden</p></div>
+  </div>
+  <div class="bigwm wm">Coro<svg class="vm" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 0 40 28H32L20 11 8 28H0z" fill="#1c75bc"/><path d="M0 28h13l7 15 7-15h13L20 64z" fill="currentColor"/></svg>entis</div>
+  <div class="legal"><span>© 2026 Coroventis Research AB</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
 
 <script>
 const hd=document.getElementById('hd');addEventListener('scroll',()=>hd.classList.toggle('solid',scrollY>40));
-const t=document.getElementById('track'),p=document.getElementById('prev'),n=document.getElementById('next');
-const step=()=>t.querySelector('.card').offsetWidth+24;
-p.onclick=()=>t.scrollBy({left:-step(),behavior:'smooth'});n.onclick=()=>t.scrollBy({left:step(),behavior:'smooth'});
-const up=()=>{p.disabled=t.scrollLeft<5;n.disabled=t.scrollLeft+t.clientWidth>t.scrollWidth-5};t.addEventListener('scroll',up);up();
 function go(q){q=q.toLowerCase();const m={flow:'#solutions',mrr:'#lab',esc:'#lab',contact:'#find',abbott:'#find',about:'#about'};location.hash=Object.keys(m).find(k=>q.includes(k))?m[Object.keys(m).find(k=>q.includes(k))]:'#solutions'}
 addEventListener('keydown',e=>{if(e.key=='Escape')document.body.classList.remove('open')})
 const dv=document.querySelector('.dots');if(dv){let h='';const H=[3,2,4,3,5,2,4,3,5,4];H.forEach((n,i)=>{for(let j=0;j<n;j++)h+=`<circle cx="${5+i*10}" cy="${27-j*6}" r="1.8" fill="#7CFFA0"/>`});dv.innerHTML=h}
@@ -344,5 +405,8 @@ function ix(i){document.querySelectorAll('.ixl button').forEach((x,j)=>x.classLi
 $('ixt').textContent=o.t;$('ixa').textContent=btn.querySelector('b').textContent;$('ixn').textContent=btn.querySelector('em').textContent;
 $('ixz').style.cssText=o.z;$('ixc').style.left=o.c+'%';$('ix0').textContent=o.a;$('ixk').textContent=o.k;$('ix1').textContent=o.b;$('ixd').textContent=o.d;$('ixi').src=['angio.jpg','or.jpg','micro.jpg','lab.jpg'][i]}
 document.querySelectorAll('.ixl button').forEach((x,i)=>{x.onclick=()=>ix(i);x.onmouseenter=()=>ix(i)});ix(0);
+const mt=$('mtxt');if(mt){mt.innerHTML=mt.textContent.split(' ').map(w=>'<span class="w">'+w+'</span> ').join('');const ws=[...mt.querySelectorAll('.w')];
+const run=()=>{const r=mt.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));ws.forEach((w,i)=>w.classList.toggle('on',i<p*ws.length))};addEventListener('scroll',run,{passive:true});run()}
+const wd=document.querySelector('.world .wdots');if(wd){const land=[[[60,60],[180,140]],[[110,150],[170,260]],[[270,50],[340,120]],[[280,125],[350,230]],[[350,50],[520,150]],[[460,190],[530,250]]];let h='';for(let x=8;x<600;x+=12)for(let y=8;y<300;y+=12){if(land.some(([a,b])=>x>a[0]&&x<b[0]&&y>a[1]&&y<b[1])){const hot=Math.random()<.12;h+=`<circle cx="${x}" cy="${y}" r="${hot?3.2:2}" fill="${hot?'#9dd4fb':'rgba(255,255,255,.22)'}"/>`}}h+='<circle cx="318" cy="62" r="6" fill="#fff"/><circle cx="318" cy="62" r="12" fill="none" stroke="#fff" opacity=".5"/>';wd.innerHTML=h}
 </script>
 </body></html>
