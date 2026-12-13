@@ -121,7 +121,7 @@ body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}b
 .badges{display:flex;gap:14px;flex-wrap:wrap;margin-top:28px}.badges span{border:1.5px solid var(--navy);color:var(--navy);border-radius:99px;padding:10px 20px;font-weight:600;font-size:14px}
 @media(max-width:860px){.num .hd,.stats,.steps,.ixs,.evg{grid-template-columns:1fr}.num{padding:64px 0}}
 
-.hero2{position:relative;min-height:100svh;color:#fff;display:flex;flex-direction:column;padding:140px clamp(20px,5vw,72px) 80px;overflow:hidden;font-family:inherit}
+.hero2{position:relative;min-height:100svh;height:100svh;justify-content:center;color:#fff;display:flex;flex-direction:column;padding:140px clamp(20px,5vw,72px) 80px;overflow:hidden;font-family:inherit}
 .hero2>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero2::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(8,30,60,.55),rgba(8,30,60,.1) 65%),linear-gradient(0deg,rgba(8,30,60,.35),transparent 50%)}.hero2>img{filter:brightness(1.12) saturate(1.05)}
 .hero2>*:not(img){position:relative;z-index:2}
@@ -131,7 +131,7 @@ body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}b
 .hbtn{display:inline-block;border-radius:99px;padding:13px 22px;font-weight:500;font-size:15px;transition:transform .2s}.hbtn:hover{transform:translateY(-2px)}
 .hdark{background:#0b3a75;color:#fff;padding:18px 34px;font-weight:600;font-size:17px}.hlight{padding:18px 30px!important;font-size:17px}.hlight{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
 .h2content{margin-top:auto;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
-.h2content h1 span{display:block;white-space:nowrap}.h2content h1{font-weight:500;font-size:clamp(32px,5.3vw,78px);line-height:1.1;letter-spacing:-.01em}
+.h2content h1 span{display:block;white-space:nowrap}.h2content h1{font-weight:500;font-size:clamp(40px,6.6vw,100px);line-height:1.1;letter-spacing:-.01em}
 .h2ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.h2content p{font-size:17px;line-height:1.6;opacity:.92}
 header{transition:opacity .3s}body.open header{opacity:1;pointer-events:auto}
 @media(max-width:860px){.h2links{display:none}.h2content{grid-template-columns:1fr;gap:20px}}
@@ -253,6 +253,7 @@ footer .wrap{max-width:none}
 footer .legal{display:flex;justify-content:space-between;border-top:1px solid rgba(255,255,255,.15);padding-top:24px;margin-top:0}
 footer .legal a{display:inline;opacity:1}
 @media(max-width:860px){.bhd,.bl,.reach,.pubs,.fcols{grid-template-columns:1fr}.bg{grid-template-columns:1fr 1fr;grid-template-rows:auto}.b{min-height:220px}.b1,.b5{grid-column:span 2;grid-row:auto;min-height:320px}.tl{grid-template-columns:1fr 1fr}.side a{grid-template-columns:96px 1fr}.side img{width:96px}}
+@media(max-width:700px){.h2content h1 span{white-space:normal;display:inline}.h2content h1{font-size:40px}}
 </style></head><body>
 <header id="hd"><a class="logo" href="#top"><span class="wm">Coro<svg class="vm" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 0 40 28H32L20 11 8 28H0z" fill="#1c75bc"/><path d="M0 28h13l7 15 7-15h13L20 64z" fill="currentColor"/></svg>entis</span></a>
 <div class="tools"><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')"><b></b></button></div></header>
@@ -260,12 +261,6 @@ footer .legal a{display:inline;opacity:1}
 <nav class="menu" onclick="if(event.target.tagName=='A')document.body.classList.remove('open')"><a href="#top">Home</a><a href="#solutions">Solutions</a><a href="#how">How it works</a><a href="#indices">Indices</a><a href="#about">About us</a><a href="#lab">From the lab</a><a href="#find">Contact</a></nav>
 <section class="hero2" id="top">
   <img src="or.jpg" alt="Cardiologists in the cath lab">
-  <div class="hshapes" aria-hidden="true">
-    <svg style="right:12%;bottom:15%;width:6vw;animation-delay:.4s" viewBox="0 0 100 100"><path d="M50 0a50 50 0 0 0 0 100z" fill="#9dd4fb"/><path d="M50 0a50 50 0 0 1 0 100z" fill="#1c75bc"/></svg>
-    <svg style="right:3%;bottom:26%;width:5vw;animation-delay:.55s" viewBox="0 0 100 100"><path d="M0 0h100L50 100z" fill="#fff"/></svg>
-    <svg style="right:22%;bottom:13%;width:3.5vw;animation-delay:.7s" viewBox="0 0 100 100"><path d="M50 0 100 50 50 100 0 50z" fill="#1c75bc"/></svg>
-  </div>
-  <svg class="hcurve" viewBox="0 0 1440 400" preserveAspectRatio="none"><path d="M1440 40C1290 260 880 330 0 400H1440z" fill="#fff"/></svg>
   <div class="h2content">
     <div><h1><span>See the whole</span> <span>coronary circulation</span></h1>
       <p class="hlead">Angiography shows the large arteries. Coroventis measures absolute coronary flow and microvascular resistance in the cath lab, so patients with angina get a diagnosis instead of a guess.</p>
