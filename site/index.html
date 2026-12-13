@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Coroventis</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Jost:wght@500&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="or.webp" fetchpriority="high"><link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Jost:wght@500&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#0b3a75;--blue:#1c75bc;--ink:#14213d;--grey:#6b7280;--bg:#f5f7fa;--teal:#3fd6c9;--red:#d0104c;--orange:#f39200;--pink:#ee8ab8}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -129,7 +129,7 @@ body.open .menu{opacity:1;pointer-events:auto}body.open header{background:#fff}b
 .h2links{display:flex;gap:26px;padding:12px 24px;border-radius:99px;background:rgba(255,255,255,.18);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.25);font-size:14px;font-weight:500}
 .h2links a:hover{opacity:.7}
 .hbtn{display:inline-block;border-radius:99px;padding:13px 22px;font-weight:500;font-size:15px;transition:transform .2s}.hbtn:hover{transform:translateY(-2px)}
-.hdark{background:#0b3a75;color:#fff;padding:18px 34px;font-weight:600;font-size:17px}.hlight{padding:18px 30px!important;font-size:17px}.hlight{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.hdark{background:#0b3a75;color:#fff;padding:18px 34px;font-weight:600;font-size:17px}.hlight{padding:18px 30px!important;font-size:17px;font-weight:600}.hlight{background:rgba(255,255,255,.16);color:#fff;border:1px solid rgba(255,255,255,.4)}
 .h2content{margin-top:auto;display:grid;grid-template-columns:1.3fr 1fr;gap:48px;align-items:end}
 .h2content h1 span{display:block;white-space:nowrap}.h2content h1{font-weight:500;font-size:clamp(40px,6.6vw,100px);line-height:1.1;letter-spacing:-.01em}
 .h2ctas{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}.h2content p{font-size:17px;line-height:1.6;opacity:.92}
@@ -254,18 +254,27 @@ footer .legal{display:flex;justify-content:space-between;border-top:1px solid rg
 footer .legal a{display:inline;opacity:1}
 @media(max-width:860px){.bhd,.bl,.reach,.pubs,.fcols{grid-template-columns:1fr}.bg{grid-template-columns:1fr 1fr;grid-template-rows:auto}.b{min-height:220px}.b1,.b5{grid-column:span 2;grid-row:auto;min-height:320px}.tl{grid-template-columns:1fr 1fr}.side a{grid-template-columns:96px 1fr}.side img{width:96px}}
 @media(max-width:700px){.h2content h1 span{white-space:normal;display:inline}.h2content h1{font-size:40px}}
+.hero2 picture{position:absolute;inset:0}.hero2 picture img{width:100%;height:100%;object-fit:cover;filter:brightness(1.05) saturate(1.05);animation:kb 18s ease-out forwards}@keyframes kb{from{transform:scale(1.08)}to{transform:scale(1)}}
+.hero2::before{background:linear-gradient(90deg,rgba(6,24,50,.82) 0%,rgba(6,24,50,.45) 45%,rgba(6,24,50,.05) 80%),linear-gradient(0deg,rgba(6,24,50,.5),transparent 45%)!important}
+.heyb{display:inline-flex;align-items:center;gap:10px;font-size:14px;font-weight:500;letter-spacing:.02em;padding:8px 16px;border-radius:99px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px);margin-bottom:26px}.heyb::before{content:"";width:8px;height:8px;border-radius:50%;background:#5fc3ff;box-shadow:0 0 0 4px rgba(95,195,255,.25)}
+.hbtn{transition:transform .25s,background .25s}.hbtn:hover{transform:translateY(-2px)}.hdark:hover{background:var(--blue)}.hlight:hover{background:rgba(255,255,255,.28)}
+.h2content>div>*{opacity:0;transform:translateY(24px);animation:fu .9s cubic-bezier(.2,.7,.2,1) forwards}.h2content>div>*:nth-child(2){animation-delay:.12s}.h2content>div>*:nth-child(3){animation-delay:.24s}.h2content>div>*:nth-child(4){animation-delay:.36s}@keyframes fu{to{opacity:1;transform:none}}
+.hscroll{position:absolute!important;right:clamp(20px,5vw,72px);bottom:40px;width:28px;height:46px;border:2px solid rgba(255,255,255,.6);border-radius:20px}.hscroll i{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:#fff;animation:sc 1.8s infinite}@keyframes sc{to{transform:translateY(16px);opacity:0}}
+@media(max-width:700px){.hscroll{display:none}.heyb{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.hero2 picture img,.h2content>div>*{animation:none;opacity:1;transform:none}}
 </style></head><body>
 <header id="hd"><a class="logo" href="#top"><span class="wm">Coro<svg class="vm" viewBox="0 0 40 64" aria-hidden="true"><path d="M20 0 40 28H32L20 11 8 28H0z" fill="#1c75bc"/><path d="M0 28h13l7 15 7-15h13L20 64z" fill="currentColor"/></svg>entis</span></a>
 <div class="tools"><button class="burger" aria-label="Menu" onclick="document.body.classList.toggle('open')"><b></b></button></div></header>
 
 <nav class="menu" onclick="if(event.target.tagName=='A')document.body.classList.remove('open')"><a href="#top">Home</a><a href="#solutions">Solutions</a><a href="#how">How it works</a><a href="#indices">Indices</a><a href="#about">About us</a><a href="#lab">From the lab</a><a href="#find">Contact</a></nav>
 <section class="hero2" id="top">
-  <img src="or.jpg" alt="Cardiologists in the cath lab">
+  <picture><source srcset="or.webp" type="image/webp"><img src="or.jpg" alt="Cardiologists in the cath lab" fetchpriority="high" decoding="async"></picture>
   <div class="h2content">
-    <div><h1><span>See the whole</span> <span>coronary circulation</span></h1>
+    <div><span class="heyb">Coronary function testing · CE · FDA</span><h1><span>See the whole</span> <span>coronary circulation</span></h1>
       <p class="hlead">Angiography shows the large arteries. Coroventis measures absolute coronary flow and microvascular resistance in the cath lab, so patients with angina get a diagnosis instead of a guess.</p>
-      <div class="h2ctas"><a class="hbtn hdark" href="#how">How it works</a></div></div>
+      <div class="h2ctas"><a class="hbtn hdark" href="#how">How it works</a><a class="hbtn hlight" href="#find">Contact us</a></div></div>
   </div>
+  <a class="hscroll" href="#about" aria-label="Scroll down"><i></i></a>
 </section>
 
 <section class="mani" id="about"><div class="wrap">
@@ -276,19 +285,19 @@ footer .legal a{display:inline;opacity:1}
 <section class="num" id="numbers"><div class="wrap">
   <div class="hd"><h2>Coronary disease<br>in numbers</h2><p>Angiography shows the large arteries. Most of the coronary circulation stays out of view.</p></div>
   <div class="stats">
-    <div class="stat"><small>Share that is microcirculation</small><b>95%</b><div class="sh"><img src="micro.jpg" alt=""></div></div>
+    <div class="stat"><small>Share that is microcirculation</small><b>95%</b><div class="sh"><img loading="lazy" decoding="async" src="micro.webp" alt=""></div></div>
     <div class="stat"><small>Angina without obstruction</small><b>30–50%</b><div class="sh c"></div></div>
-    <div class="stat"><small>Angina after successful PCI</small><b>≤30%</b><div class="sh"><img src="angio.jpg" alt=""></div></div>
+    <div class="stat"><small>Angina after successful PCI</small><b>≤30%</b><div class="sh"><img loading="lazy" decoding="async" src="angio.webp" alt=""></div></div>
   </div></div></section>
 
 <section class="wrap bento" id="solutions">
   <div class="bhd"><h2>Get to know Coroventis</h2><p>One wire, one catheter and one console. Built in Uppsala, distributed worldwide by Abbott.</p></div>
   <div class="bg">
-    <a class="b b1" href="#how"><img src="or.jpg" alt=""><div><small>In the cath lab</small><h3>Fits the workflow<br>you already have</h3></div><span class="go">↗</span></a>
+    <a class="b b1" href="#how"><img loading="lazy" decoding="async" src="or.jpg" alt=""><div><small>In the cath lab</small><h3>Fits the workflow<br>you already have</h3></div><span class="go">↗</span></a>
     <div class="b b2"><small>ESC guidelines 2024</small><b>Class I</b><p>Coronary function testing for angina without obstruction.</p></div>
     <div class="b b3"><small>Regulatory</small><div class="seals"><span>CE</span><span>FDA<br><em>K201881</em></span><span>FDA<br><em>K252238</em></span></div></div>
     <a class="b b4" href="#find"><small>Partnership</small><h3>Distributed worldwide by Abbott</h3><span class="go">↗</span></a>
-    <a class="b b5" href="#indices"><img src="micro.jpg" alt=""><div><small>Microcirculation</small><h3>95% of the tree,<br>finally measured</h3></div><span class="go">↗</span></a>
+    <a class="b b5" href="#indices"><img loading="lazy" decoding="async" src="micro.webp" alt=""><div><small>Microcirculation</small><h3>95% of the tree,<br>finally measured</h3></div><span class="go">↗</span></a>
   </div>
 </section>
 
@@ -296,17 +305,17 @@ footer .legal a{display:inline;opacity:1}
   <p class="eye">How it works</p>
   <h2 class="hwh">From angiogram to answer,<br>in three steps</h2>
   <div class="hwg">
-    <article><div class="hwi"><img src="angio.jpg" alt="">
+    <article><div class="hwi"><img loading="lazy" decoding="async" src="angio.webp" alt="">
       <div class="flow"><div class="nodes"><span>FFR</span><span>CFR</span><span>IMR</span><span>MRR</span></div>
       <svg viewBox="0 0 300 60" preserveAspectRatio="none"><path d="M37 0V25H150V60M112 0V25M188 0V25M263 0V25H150" fill="none" stroke="rgba(255,255,255,.7)" stroke-dasharray="4 4"/></svg>
       <div class="chip"><svg viewBox="0 0 40 64" width="14"><path d="M20 0 40 28H32L20 11 8 28H0z" fill="#9dd4fb"/><path d="M0 28h13l7 15 7-15h13L20 64z" fill="#fff"/></svg>Connecting RayFlow…</div></div></div>
       <h3>Place the wire</h3><p>A pressure-temperature guidewire and the RayFlow catheter go in during the same angiography.</p></article>
-    <article><div class="hwi"><img src="or.jpg" alt="">
+    <article><div class="hwi"><img loading="lazy" decoding="async" src="or.jpg" alt="">
       <div class="glass mcard"><div class="row"><div><strong>Thermodilution</strong><small><em>● Recording</em> · LAD</small></div><span class="tag">Hyperemia</span></div>
       <svg class="tcurve" viewBox="0 0 260 70" preserveAspectRatio="none"><path d="M0 62H40C60 62 64 18 90 16S120 14 150 15 220 16 260 16" fill="none" stroke="#9dd4fb" stroke-width="2"/><path d="M0 62H40C60 62 64 18 90 16S120 14 150 15 220 16 260 16V70H0z" fill="rgba(157,212,251,.15)"/><line x1="150" y1="0" x2="150" y2="70" stroke="rgba(255,255,255,.35)" stroke-dasharray="3 3"/></svg>
       <div class="row end"><div><b>182</b><small>ml/min absolute flow</small></div><div style="text-align:right"><b style="font-size:26px">412</b><small>WU resistance</small></div></div></div></div>
       <h3>Measure in one view</h3><p>Saline infusion gives absolute flow and resistance, live on one screen. No adenosine, no guesswork.</p></article>
-    <article><div class="hwi"><img src="micro.jpg" alt="">
+    <article><div class="hwi"><img loading="lazy" decoding="async" src="micro.webp" alt="">
       <div class="glass res"><span class="tag">✦ Result</span><p>Coronary microvascular dysfunction</p>
       <div class="bar"><span>FFR</span><i><u style="width:88%"></u><s style="left:80%"></s></i><b>0.88</b></div>
       <div class="bar bad"><span>CFR</span><i><u style="width:36%"></u><s style="left:40%"></s></i><b>1.8</b></div>
@@ -323,7 +332,7 @@ footer .legal a{display:inline;opacity:1}
       <button data-i="2"><span>03</span><b>IMR</b><em>Index of microvascular resistance</em><p>Are the smallest vessels putting up too much resistance?</p></button>
       <button data-i="3"><span>04</span><b>MRR</b><em>Microvascular resistance reserve</em><p>Absolute, operator-independent measure of microvascular function.</p></button>
     </div>
-    <div class="ixv"><img id="ixi" src="angio.jpg" alt="">
+    <div class="ixv"><img loading="lazy" decoding="async" id="ixi" src="angio.webp" alt="">
       <div class="glass ixp"><div class="row"><span class="tag" id="ixt">Epicardial</span><span class="tag">Cut-off</span></div>
         <div><b id="ixa">FFR</b><small id="ixn">Fractional flow reserve</small></div>
         <div class="scale"><i><u id="ixz"></u><s id="ixc"></s></i><div class="lbl"><span id="ix0"></span><span id="ixk"></span><span id="ix1"></span></div></div>
@@ -350,11 +359,11 @@ footer .legal a{display:inline;opacity:1}
 <section class="wrap blog" id="lab">
   <div class="cats-head" style="margin:0"><h2>From the lab</h2><a class="link" href="#lab">See all articles</a></div>
   <div class="bl">
-    <a class="feat" href="#lab"><img src="angio.jpg" alt=""><div><span class="pill2">Guide</span><h3>What the angiogram doesn't show</h3><p>Why up to half of patients with angina have open arteries, and what to measure instead.</p></div></a>
+    <a class="feat" href="#lab"><img loading="lazy" decoding="async" src="angio.webp" alt=""><div><span class="pill2">Guide</span><h3>What the angiogram doesn't show</h3><p>Why up to half of patients with angina have open arteries, and what to measure instead.</p></div></a>
     <div class="side">
-      <a href="#lab"><img src="micro.jpg" alt=""><div><span class="pill2">Explainer</span><h5>MRR explained in five minutes</h5><p>Microvascular resistance reserve and how it is measured.</p></div></a>
-      <a href="#lab"><img src="lab.jpg" alt=""><div><span class="pill2">Guidelines</span><h5>ESC 2024 and coronary function testing</h5><p>What class I means for your lab.</p></div></a>
-      <a href="#lab"><img src="or.jpg" alt=""><div><span class="pill2">News</span><h5>Second FDA clearance</h5><p>K252238 cleared in October 2025.</p></div></a>
+      <a href="#lab"><img loading="lazy" decoding="async" src="micro.webp" alt=""><div><span class="pill2">Explainer</span><h5>MRR explained in five minutes</h5><p>Microvascular resistance reserve and how it is measured.</p></div></a>
+      <a href="#lab"><img loading="lazy" decoding="async" src="lab.webp" alt=""><div><span class="pill2">Guidelines</span><h5>ESC 2024 and coronary function testing</h5><p>What class I means for your lab.</p></div></a>
+      <a href="#lab"><img loading="lazy" decoding="async" src="or.jpg" alt=""><div><span class="pill2">News</span><h5>Second FDA clearance</h5><p>K252238 cleared in October 2025.</p></div></a>
     </div>
   </div>
 </section>
@@ -383,7 +392,7 @@ const IX=[
 const $=id=>document.getElementById(id);
 function ix(i){document.querySelectorAll('.ixl button').forEach((x,j)=>x.classList.toggle('on',i==j));const o=IX[i],btn=document.querySelectorAll('.ixl button')[i];
 $('ixt').textContent=o.t;$('ixa').textContent=btn.querySelector('b').textContent;$('ixn').textContent=btn.querySelector('em').textContent;
-$('ixz').style.cssText=o.z;$('ixc').style.left=o.c+'%';$('ix0').textContent=o.a;$('ixk').textContent=o.k;$('ix1').textContent=o.b;$('ixd').textContent=o.d;$('ixi').src=['angio.jpg','or.jpg','micro.jpg','lab.jpg'][i]}
+$('ixz').style.cssText=o.z;$('ixc').style.left=o.c+'%';$('ix0').textContent=o.a;$('ixk').textContent=o.k;$('ix1').textContent=o.b;$('ixd').textContent=o.d;$('ixi').src=['angio.webp','or.jpg','micro.webp','lab.webp'][i]}
 document.querySelectorAll('.ixl button').forEach((x,i)=>{x.onclick=()=>ix(i);x.onmouseenter=()=>ix(i)});ix(0);
 const mt=$('mtxt');if(mt){mt.innerHTML=mt.textContent.split(' ').map(w=>'<span class="w">'+w+'</span> ').join('');const ws=[...mt.querySelectorAll('.w')];
 const run=()=>{const r=mt.getBoundingClientRect(),p=Math.min(1,Math.max(0,(innerHeight*.85-r.top)/(r.height+innerHeight*.35)));ws.forEach((w,i)=>w.classList.toggle('on',i<p*ws.length))};addEventListener('scroll',run,{passive:true});run()}
